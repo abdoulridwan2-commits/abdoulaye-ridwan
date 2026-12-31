@@ -9,10 +9,6 @@ import "./App.css";
 // 2. TRADUCTIONS DU PORTFOLIO
 // =====================================================
 
-// Toutes les traductions sont regroupées ici.
-// Pour ajouter une langue plus tard, nous ajouterons
-// simplement un nouvel objet dans translations.
-
 const translations = {
   fr: {
     nav: {
@@ -28,7 +24,7 @@ const translations = {
       welcome: "Bienvenue sur mon portfolio",
       greeting: "Bonjour, je suis",
       title: "Étudiant en géographie",
-      profession: "& Développeur Full Stack autodidacte",
+      profession: "& Développeur Full Stack ",
       description:
         "Je construis des solutions numériques et j'explore les possibilités offertes par la technologie, la donnée et l'intelligence artificielle pour répondre à des problèmes concrets.",
       projectsButton: "Découvrir mes projets",
@@ -80,30 +76,17 @@ const translations = {
 // =====================================================
 
 function App() {
-  // ---------------------------------------------------
-  // 3.1 Gestion du thème clair et sombre
-  // ---------------------------------------------------
-
-  // On récupère le thème enregistré dans le navigateur.
-  // Si aucun choix n'existe, on utilise le mode clair.
+  // Gestion du thème clair et sombre.
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem("portfolio-theme") || "light";
   });
 
-  // ---------------------------------------------------
-  // 3.2 Gestion de la langue
-  // ---------------------------------------------------
-
-  // On récupère la langue enregistrée.
-  // Le français est utilisé par défaut.
+  // Gestion de la langue française et anglaise.
   const [language, setLanguage] = useState(() => {
     return localStorage.getItem("portfolio-language") || "fr";
   });
 
-  // ---------------------------------------------------
-  // 3.3 Gestion du menu mobile
-  // ---------------------------------------------------
-
+  // Gestion du menu sur téléphone.
   const [menuOpen, setMenuOpen] = useState(false);
 
   // =====================================================
@@ -111,14 +94,11 @@ function App() {
   // =====================================================
 
   useEffect(() => {
-    // Indique au CSS le thème sélectionné.
     document.documentElement.setAttribute("data-theme", theme);
-
-    // Enregistre le thème dans le navigateur.
     localStorage.setItem("portfolio-theme", theme);
   }, [theme]);
 
-  // Fonction qui inverse le thème actuel.
+  // Fonction pour changer de thème.
   function toggleTheme() {
     setTheme((currentTheme) => (currentTheme === "light" ? "dark" : "light"));
   }
@@ -128,22 +108,17 @@ function App() {
   // =====================================================
 
   useEffect(() => {
-    // Met à jour l'attribut de langue de la page HTML.
     document.documentElement.lang = language;
-
-    // Mémorise la langue choisie.
     localStorage.setItem("portfolio-language", language);
   }, [language]);
 
-  // Cette variable récupère automatiquement les textes
-  // correspondant à la langue actuellement sélectionnée.
+  // Récupération des traductions actives.
   const t = translations[language];
 
   // =====================================================
   // 6. NAVIGATION
   // =====================================================
 
-  // Les liens utilisent les traductions de la langue active.
   const navigation = [
     { label: t.nav.home, href: "#accueil" },
     { label: t.nav.about, href: "#apropos" },
@@ -158,10 +133,7 @@ function App() {
 
   return (
     <div className="portfolio">
-      {/* ===============================================
-          BARRE DE NAVIGATION
-      =============================================== */}
-
+      {/* BARRE DE NAVIGATION */}
       <header className="navbar">
         {/* Logo personnel */}
         <a href="#accueil" className="logo">
@@ -183,10 +155,7 @@ function App() {
 
         {/* Actions : langue, thème et contact */}
         <div className="nav-actions">
-          {/* Sélecteur de langue.
-              value représente la langue actuellement choisie.
-              onChange récupère la nouvelle langue sélectionnée. */}
-
+          {/* Sélecteur de langue */}
           <select
             className="language-select"
             value={language}
@@ -235,10 +204,7 @@ function App() {
         </button>
       </header>
 
-      {/* ===============================================
-          CONTENU PRINCIPAL
-      =============================================== */}
-
+      {/* CONTENU PRINCIPAL */}
       <main>
         {/* SECTION D'ACCUEIL */}
         <section className="hero-section" id="accueil">
@@ -298,11 +264,13 @@ function App() {
             </div>
           </div>
 
-          {/* PARTIE DROITE : BLOC VISUEL SANS PHOTO */}
+          {/* PARTIE DROITE : BLOC VISUEL */}
           <div className="hero-visual">
             <div className="visual-card">
+              {/* Titre de la carte */}
               <span className="visual-label">{t.hero.universe}</span>
 
+              {/* Contenu principal */}
               <div className="visual-main">
                 <span className="visual-symbol">&lt;/&gt;</span>
 
@@ -311,14 +279,16 @@ function App() {
                 <h3>{t.hero.build}</h3>
               </div>
 
+              {/* Catégories */}
               <div className="visual-footer">
                 <span>{t.hero.geography}</span>
                 <span>{t.hero.technology}</span>
                 <span>{t.hero.innovation}</span>
               </div>
-            </div>
 
-            <div className="floating-tag">{t.hero.location}</div>
+              {/* LOCALISATION : intégrée dans la carte */}
+              <div className="floating-tag">{t.hero.location}</div>
+            </div>
           </div>
         </section>
       </main>

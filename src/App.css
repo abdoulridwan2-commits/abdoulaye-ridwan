@@ -67,7 +67,6 @@ body {
   background: var(--bg);
   color: var(--text);
 
-  /* Transition douce entre les deux thèmes. */
   transition:
     background 0.3s ease,
     color 0.3s ease;
@@ -110,7 +109,7 @@ a {
   border-bottom: 1px solid var(--border);
 }
 
-/* Logo personnel. */
+/* Logo personnel */
 
 .logo {
   color: var(--heading);
@@ -124,7 +123,7 @@ a {
   color: var(--primary);
 }
 
-/* Liens de navigation. */
+/* Liens de navigation */
 
 .nav-links {
   display: flex;
@@ -144,7 +143,7 @@ a {
   color: var(--primary);
 }
 
-/* Conteneur des boutons à droite. */
+/* Conteneur des boutons à droite */
 
 .nav-actions {
   display: flex;
@@ -152,7 +151,7 @@ a {
   gap: 14px;
 }
 
-/* Bouton du mode clair/sombre. */
+/* Bouton du thème clair/sombre */
 
 .theme-toggle {
   width: 40px;
@@ -179,7 +178,7 @@ a {
   transform: rotate(15deg);
 }
 
-/* Bouton de contact. */
+/* Bouton de contact */
 
 .nav-contact {
   display: flex;
@@ -204,7 +203,7 @@ a {
   background: var(--primary-hover);
 }
 
-/* Bouton du menu mobile : caché sur ordinateur. */
+/* Bouton du menu mobile */
 
 .menu-toggle {
   display: none;
@@ -239,7 +238,7 @@ a {
   max-width: 610px;
 }
 
-/* Indicateur de bienvenue. */
+/* Indicateur de bienvenue */
 
 .availability {
   display: inline-flex;
@@ -264,7 +263,7 @@ a {
   border-radius: 50%;
 }
 
-/* Textes de présentation. */
+/* Textes de présentation */
 
 .hero-intro {
   color: var(--muted);
@@ -393,11 +392,15 @@ a {
 }
 
 .visual-card {
+  /* Sert de référence au positionnement de l'étiquette. */
+  position: relative;
+
   width: 100%;
   max-width: 430px;
   min-height: 390px;
 
-  padding: 35px;
+  /* On réserve de la place en bas pour l'étiquette. */
+  padding: 35px 35px 75px;
 
   display: flex;
   flex-direction: column;
@@ -436,6 +439,8 @@ a {
   font-weight: 700;
 }
 
+/* Catégories en bas de la carte */
+
 .visual-footer {
   display: flex;
   flex-wrap: wrap;
@@ -452,29 +457,34 @@ a {
   font-size: 10px;
 }
 
-/* Petite étiquette de localisation. */
+/* =====================================================
+   10. ÉTIQUETTE DE LOCALISATION
+===================================================== */
 
 .floating-tag {
+  /* Positionnement par rapport à visual-card. */
   position: absolute;
-  right: -15px;
-  bottom: 35px;
 
-  padding: 13px 17px;
+  right: 20px;
+  bottom: 18px;
 
-  color: var(--heading);
+  padding: 10px 14px;
+
+  color: var(--text);
   background: var(--surface-secondary);
 
   border: 1px solid var(--border);
-  border-radius: 8px;
-
-  box-shadow: var(--shadow);
+  border-radius: 10px;
 
   font-size: 12px;
-  font-weight: 600;
+  white-space: nowrap;
+
+  box-shadow: var(--shadow);
+  z-index: 2;
 }
 
 /* =====================================================
-   10. RESPONSIVE : TABLETTES ET PETITS ÉCRANS
+   11. RESPONSIVE : TABLETTES ET PETITS ÉCRANS
 ===================================================== */
 
 @media (max-width: 850px) {
@@ -483,7 +493,7 @@ a {
     padding: 0 22px;
   }
 
-  /* Menu caché par défaut sur mobile. */
+  /* Menu caché par défaut */
 
   .nav-links {
     display: none;
@@ -503,7 +513,7 @@ a {
     border-bottom: 1px solid var(--border);
   }
 
-  /* La classe active affiche le menu. */
+  /* Affichage du menu quand il est actif */
 
   .nav-links.active {
     display: flex;
@@ -513,8 +523,6 @@ a {
     margin-left: auto;
     margin-right: 15px;
   }
-
-  /* Le bouton mobile devient visible. */
 
   .menu-toggle {
     display: block;
@@ -536,7 +544,7 @@ a {
 }
 
 /* =====================================================
-   11. RESPONSIVE : TÉLÉPHONES
+   12. RESPONSIVE : TÉLÉPHONES
 ===================================================== */
 
 @media (max-width: 480px) {
@@ -546,6 +554,7 @@ a {
 
   .nav-actions {
     margin-right: 10px;
+    gap: 7px;
   }
 
   .hero-section {
@@ -575,21 +584,36 @@ a {
   }
 
   .visual-card {
-    min-height: 320px;
-    padding: 25px;
+    min-height: 350px;
+    padding: 25px 25px 70px;
   }
 
   .visual-main h3 {
     font-size: 26px;
   }
 
+  /* Position de l'étiquette sur téléphone */
+
   .floating-tag {
-    right: 0;
+    right: 12px;
+    bottom: 12px;
+    padding: 9px 11px;
+    font-size: 10px;
+  }
+
+  .language-select {
+    padding: 0 5px;
+    font-size: 11px;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
   }
 }
 
 /* =====================================================
-   12. SÉLECTEUR DE LANGUE
+   13. SÉLECTEUR DE LANGUE
 ===================================================== */
 
 .language-select {
@@ -613,31 +637,12 @@ a {
     background 0.2s;
 }
 
-/* Apparence lorsque le visiteur sélectionne le menu. */
 .language-select:hover,
 .language-select:focus {
   border-color: var(--primary);
 }
 
-/* Couleur des options du menu déroulant. */
 .language-select option {
   color: var(--heading);
   background: var(--bg);
-}
-
-/* Ajustement sur les petits téléphones. */
-@media (max-width: 480px) {
-  .nav-actions {
-    gap: 7px;
-  }
-
-  .language-select {
-    padding: 0 5px;
-    font-size: 11px;
-  }
-
-  .theme-toggle {
-    width: 36px;
-    height: 36px;
-  }
 }
