@@ -1,42 +1,139 @@
-/* Conteneur général du portfolio. */
-.portfolio {
-  width: 100%;
-  overflow: hidden;
-  background: #ffffff;
+/* =====================================================
+   1. VARIABLES DU MODE CLAIR
+===================================================== */
+
+:root {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --surface: #f2f6fc;
+  --surface-secondary: #ffffff;
+
+  --text: #243047;
+  --heading: #243047;
+  --muted: #718096;
+
+  --primary: #3478d4;
+  --primary-hover: #235eae;
+
+  --border: #e5eaf1;
+  --tag-bg: #ffffff;
+
+  --shadow: 0 8px 25px rgba(30, 50, 80, 0.08);
 }
 
-/* BARRE DE NAVIGATION */
+/* =====================================================
+   2. VARIABLES DU MODE SOMBRE
+===================================================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #121722;
+  --surface: #1c2635;
+  --surface-secondary: #202b3b;
+
+  --text: #dce4ef;
+  --heading: #f1f5fb;
+  --muted: #a3afc1;
+
+  --primary: #6ba4f5;
+  --primary-hover: #8bb8fa;
+
+  --border: #344154;
+  --tag-bg: #263347;
+
+  --shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* =====================================================
+   3. RÉINITIALISATION GÉNÉRALE
+===================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+
+  /* Transition douce entre les deux thèmes. */
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+/* =====================================================
+   4. CONTENEUR PRINCIPAL
+===================================================== */
+
+.portfolio {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+  transition: background 0.3s ease;
+}
+
+/* =====================================================
+   5. BARRE DE NAVIGATION
+===================================================== */
+
 .navbar {
+  position: relative;
+  z-index: 20;
+
   max-width: 1200px;
   height: 88px;
   margin: auto;
   padding: 0 35px;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #edf0f4;
+
+  border-bottom: 1px solid var(--border);
 }
 
-/* Logo avec les initiales. */
+/* Logo personnel. */
+
 .logo {
-  color: #243047;
+  color: var(--heading);
   font-size: 28px;
   font-weight: 800;
-  text-decoration: none;
   letter-spacing: -2px;
+  text-decoration: none;
 }
 
 .logo span {
-  color: #3478d4;
+  color: var(--primary);
 }
+
+/* Liens de navigation. */
 
 .nav-links {
   display: flex;
+  align-items: center;
   gap: 30px;
 }
 
 .nav-links a {
-  color: #687386;
+  color: var(--muted);
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
@@ -44,45 +141,97 @@
 }
 
 .nav-links a:hover {
-  color: #3478d4;
+  color: var(--primary);
 }
+
+/* Conteneur des boutons à droite. */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Bouton du mode clair/sombre. */
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  background: var(--surface);
+  color: var(--heading);
+
+  font-size: 21px;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--primary);
+  transform: rotate(15deg);
+}
+
+/* Bouton de contact. */
 
 .nav-contact {
   display: flex;
   align-items: center;
   gap: 8px;
+
   padding: 12px 17px;
+
   color: #ffffff;
-  background: #3478d4;
+  background: var(--primary);
+
   border-radius: 7px;
+
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
+
   transition: background 0.2s;
 }
 
-.nav-contact:hover,
-.primary-button:hover {
-  background: #235eae;
+.nav-contact:hover {
+  background: var(--primary-hover);
 }
+
+/* Bouton du menu mobile : caché sur ordinateur. */
 
 .menu-toggle {
   display: none;
+
   border: none;
   background: transparent;
-  color: #243047;
+  color: var(--heading);
+
+  font-size: 25px;
   cursor: pointer;
 }
 
-/* SECTION D'ACCUEIL */
+/* =====================================================
+   6. SECTION D'ACCUEIL
+===================================================== */
+
 .hero-section {
   max-width: 1200px;
   min-height: 650px;
+
   margin: auto;
   padding: 90px 35px;
+
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
+
   gap: 65px;
 }
 
@@ -90,33 +239,41 @@
   max-width: 610px;
 }
 
+/* Indicateur de bienvenue. */
+
 .availability {
   display: inline-flex;
   align-items: center;
   gap: 9px;
+
   padding: 9px 14px;
-  border: 1px solid #e5eaf1;
-  border-radius: 30px;
-  color: #647187;
-  font-size: 12px;
   margin-bottom: 28px;
+
+  border: 1px solid var(--border);
+  border-radius: 30px;
+
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .status-dot {
   width: 8px;
   height: 8px;
+
   background: #3ca77a;
   border-radius: 50%;
 }
 
+/* Textes de présentation. */
+
 .hero-intro {
-  color: #647187;
+  color: var(--muted);
   font-size: 18px;
   margin-bottom: 8px;
 }
 
 .hero-content h1 {
-  color: #243047;
+  color: var(--heading);
   font-size: clamp(42px, 5vw, 65px);
   line-height: 1.12;
   letter-spacing: -3px;
@@ -124,11 +281,11 @@
 }
 
 .hero-content h1 span {
-  color: #3478d4;
+  color: var(--primary);
 }
 
 .hero-content h2 {
-  color: #46556d;
+  color: var(--heading);
   font-size: 22px;
   font-weight: 500;
   line-height: 1.5;
@@ -137,11 +294,17 @@
 
 .hero-description {
   max-width: 540px;
-  color: #7a8495;
+
+  color: var(--muted);
   font-size: 15px;
   line-height: 1.9;
+
   margin-bottom: 28px;
 }
+
+/* =====================================================
+   7. BOUTONS DE LA SECTION D'ACCUEIL
+===================================================== */
 
 .hero-buttons {
   display: flex;
@@ -155,28 +318,41 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
+
   padding: 14px 19px;
+
   border-radius: 7px;
+
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
+
   transition: all 0.2s;
 }
 
 .primary-button {
   color: #ffffff;
-  background: #3478d4;
+  background: var(--primary);
+}
+
+.primary-button:hover {
+  background: var(--primary-hover);
 }
 
 .secondary-button {
-  color: #43516a;
-  border: 1px solid #dfe5ed;
+  color: var(--heading);
+  border: 1px solid var(--border);
+  background: var(--surface-secondary);
 }
 
 .secondary-button:hover {
-  background: #f5f8fc;
-  border-color: #3478d4;
+  border-color: var(--primary);
+  background: var(--surface);
 }
+
+/* =====================================================
+   8. RÉSEAUX SOCIAUX
+===================================================== */
 
 .social-links {
   display: flex;
@@ -188,18 +364,29 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #718096;
+
+  color: var(--muted);
   font-size: 13px;
   text-decoration: none;
+
+  transition: color 0.2s;
 }
 
 .social-links a:hover {
-  color: #3478d4;
+  color: var(--primary);
 }
 
-/* BLOC VISUEL SANS PHOTO */
+.social-icon {
+  font-weight: 700;
+}
+
+/* =====================================================
+   9. BLOC VISUEL SANS PHOTO
+===================================================== */
+
 .hero-visual {
   position: relative;
+
   display: flex;
   justify-content: center;
   align-items: center;
@@ -209,17 +396,24 @@
   width: 100%;
   max-width: 430px;
   min-height: 390px;
+
   padding: 35px;
+
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: linear-gradient(145deg, #f2f6fc, #e5edf8);
-  border: 1px solid #e4ebf5;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 18px;
+
+  transition:
+    background 0.3s ease,
+    border 0.3s ease;
 }
 
 .visual-label {
-  color: #71829b;
+  color: var(--muted);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -227,14 +421,16 @@
 
 .visual-symbol {
   display: block;
-  color: #3478d4;
+
+  color: var(--primary);
   font-size: 65px;
   font-weight: 800;
+
   margin-bottom: 25px;
 }
 
 .visual-main h3 {
-  color: #283951;
+  color: var(--heading);
   font-size: 31px;
   line-height: 1.45;
   font-weight: 700;
@@ -248,55 +444,77 @@
 
 .visual-footer span {
   padding: 8px 11px;
-  color: #5d6d84;
-  background: #ffffff;
+
+  color: var(--muted);
+  background: var(--tag-bg);
+
   border-radius: 20px;
   font-size: 10px;
 }
+
+/* Petite étiquette de localisation. */
 
 .floating-tag {
   position: absolute;
   right: -15px;
   bottom: 35px;
+
   padding: 13px 17px;
-  color: #34435a;
-  background: #ffffff;
-  border: 1px solid #e7ebf1;
+
+  color: var(--heading);
+  background: var(--surface-secondary);
+
+  border: 1px solid var(--border);
   border-radius: 8px;
-  box-shadow: 0 8px 25px rgba(30, 50, 80, 0.08);
+
+  box-shadow: var(--shadow);
+
   font-size: 12px;
   font-weight: 600;
 }
 
-/* ADAPTATION AUX TABLETTES ET TÉLÉPHONES */
+/* =====================================================
+   10. RESPONSIVE : TABLETTES ET PETITS ÉCRANS
+===================================================== */
+
 @media (max-width: 850px) {
   .navbar {
     height: 75px;
     padding: 0 22px;
   }
 
+  /* Menu caché par défaut sur mobile. */
+
   .nav-links {
     display: none;
+
     position: absolute;
-    z-index: 10;
     top: 75px;
     left: 0;
+
     width: 100%;
     padding: 25px;
+
     flex-direction: column;
+    align-items: flex-start;
     gap: 22px;
-    background: #ffffff;
-    border-bottom: 1px solid #edf0f4;
+
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
   }
+
+  /* La classe active affiche le menu. */
 
   .nav-links.active {
     display: flex;
   }
 
-  .nav-contact {
+  .nav-actions {
     margin-left: auto;
-    margin-right: 18px;
+    margin-right: 15px;
   }
+
+  /* Le bouton mobile devient visible. */
 
   .menu-toggle {
     display: block;
@@ -317,14 +535,17 @@
   }
 }
 
+/* =====================================================
+   11. RESPONSIVE : TÉLÉPHONES
+===================================================== */
+
 @media (max-width: 480px) {
   .navbar {
     padding: 0 17px;
   }
 
-  .nav-contact {
-    padding: 10px;
-    font-size: 11px;
+  .nav-actions {
+    margin-right: 10px;
   }
 
   .hero-section {
