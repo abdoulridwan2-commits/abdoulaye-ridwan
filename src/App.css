@@ -587,3 +587,57 @@ a {
     right: 0;
   }
 }
+
+/* =====================================================
+   12. SÉLECTEUR DE LANGUE
+===================================================== */
+
+.language-select {
+  height: 40px;
+  padding: 0 9px;
+
+  color: var(--heading);
+  background: var(--surface-secondary);
+
+  border: 1px solid var(--border);
+  border-radius: 7px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+  outline: none;
+
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+/* Apparence lorsque le visiteur sélectionne le menu. */
+.language-select:hover,
+.language-select:focus {
+  border-color: var(--primary);
+}
+
+/* Couleur des options du menu déroulant. */
+.language-select option {
+  color: var(--heading);
+  background: var(--bg);
+}
+
+/* Ajustement sur les petits téléphones. */
+@media (max-width: 480px) {
+  .nav-actions {
+    gap: 7px;
+  }
+
+  .language-select {
+    padding: 0 5px;
+    font-size: 11px;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+  }
+}
