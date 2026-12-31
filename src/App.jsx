@@ -15,6 +15,7 @@ const translations = {
       contact: "Contact",
       talk: "Me contacter",
     },
+
     hero: {
       index: "PORTFOLIO PERSONNEL / 2026—2027",
       location: "KARA, TOGO",
@@ -38,6 +39,33 @@ const translations = {
       scroll: "DÉFILER POUR EXPLORER",
       status: "EN APPRENTISSAGE ET EN CONSTRUCTION",
     },
+
+    about: {
+      index: "02 / À PROPOS",
+      eyebrow: "MON PARCOURS",
+      title: "Entre territoires",
+      titleAccent: "et technologies.",
+      paragraph:
+        "Je suis étudiant en géographie à l'Université de Kara et développeur Full Stack autodidacte au Togo.",
+      paragraphTwo:
+        "Mon parcours se construit autour de deux univers complémentaires : comprendre les territoires et apprendre à concevoir des solutions numériques. Je m'intéresse particulièrement à la manière dont les données et les technologies peuvent aider à mieux observer, analyser et valoriser notre environnement.",
+      note: "Un parcours en évolution, guidé par la curiosité et l'apprentissage continu.",
+      locationLabel: "BASE D'EXPLORATION",
+      location: "Kara, Togo",
+      statusLabel: "ÉTAT DU PARCOURS",
+      status: "Apprentissage continu",
+      dimensions: "TROIS AXES D'EXPLORATION",
+      geographyTitle: "Géographie",
+      geographyText:
+        "Comprendre les territoires, les dynamiques spatiales et les relations entre les sociétés et leur environnement.",
+      technologyTitle: "Technologie",
+      technologyText:
+        "Apprendre à concevoir des applications web et des outils numériques pour répondre à des besoins concrets.",
+      dataTitle: "Data & IA",
+      dataText:
+        "Explorer les données, l'analyse et l'intelligence artificielle pour produire des informations utiles à la décision.",
+      footer: "OBSERVER · APPRENDRE · CONSTRUIRE",
+    },
   },
 
   en: {
@@ -49,6 +77,7 @@ const translations = {
       contact: "Contact",
       talk: "Contact me",
     },
+
     hero: {
       index: "PERSONAL PORTFOLIO / 2026—2027",
       location: "KARA, TOGO",
@@ -71,6 +100,33 @@ const translations = {
       mapSubtitle: "Analyze. Build.",
       scroll: "SCROLL TO EXPLORE",
       status: "LEARNING AND BUILDING",
+    },
+
+    about: {
+      index: "02 / ABOUT",
+      eyebrow: "MY JOURNEY",
+      title: "Between territories",
+      titleAccent: "and technology.",
+      paragraph:
+        "I am a Geography student at the University of Kara and a self-taught Full Stack developer in Togo.",
+      paragraphTwo:
+        "My journey is built around two complementary fields: understanding territories and learning to design digital solutions. I am particularly interested in how data and technology can help us observe, analyze and make better use of our environment.",
+      note: "An evolving journey guided by curiosity and continuous learning.",
+      locationLabel: "BASE OF EXPLORATION",
+      location: "Kara, Togo",
+      statusLabel: "JOURNEY STATUS",
+      status: "Continuous learning",
+      dimensions: "THREE AREAS OF EXPLORATION",
+      geographyTitle: "Geography",
+      geographyText:
+        "Understanding territories, spatial dynamics and relationships between societies and their environment.",
+      technologyTitle: "Technology",
+      technologyText:
+        "Learning to build web applications and digital tools that address real needs.",
+      dataTitle: "Data & AI",
+      dataText:
+        "Exploring data, analytics and artificial intelligence to produce useful information for decision-making.",
+      footer: "OBSERVE · LEARN · BUILD",
     },
   },
 };
@@ -185,7 +241,7 @@ function App() {
 
       <main>
         {/* =================================================
-            4. NOUVELLE PAGE D'ACCUEIL GEOTECH
+            4. PAGE D'ACCUEIL GEOTECH
         ================================================= */}
 
         <section className="hero-section" id="accueil">
@@ -236,7 +292,6 @@ function App() {
           {/* COLONNE DROITE : UNIVERS CARTOGRAPHIQUE */}
           <div className="hero-visual">
             <div className="map-panel">
-              {/* En-tête du panneau */}
               <div className="map-top">
                 <span>{t.hero.mapLabel}</span>
                 <span className="map-number">01 / 05</span>
@@ -244,7 +299,6 @@ function App() {
 
               {/* CARTE TOPOGRAPHIQUE */}
               <div className="topographic-map">
-                {/* Lignes topographiques décoratives en SVG */}
                 <svg
                   className="contour-lines"
                   viewBox="0 0 600 600"
@@ -263,14 +317,11 @@ function App() {
                   <path d="M-40 520 C100 400 190 620 310 510 S490 410 650 520" />
                 </svg>
 
-                {/* Grille géographique */}
                 <div className="map-grid"></div>
 
-                {/* Repères de coordonnées */}
                 <span className="map-coordinate coordinate-one">09°33'N</span>
                 <span className="map-coordinate coordinate-two">01°11'E</span>
 
-                {/* Marqueur central */}
                 <div className="map-marker">
                   <span className="marker-pulse"></span>
                   <span className="marker-center"></span>
@@ -282,7 +333,6 @@ function App() {
                   <small>TOGO / WEST AFRICA</small>
                 </div>
 
-                {/* Rose des directions */}
                 <div className="compass">
                   <span>N</span>
                   <span className="compass-arrow">↑</span>
@@ -294,7 +344,6 @@ function App() {
                 </div>
               </div>
 
-              {/* Informations sous la carte */}
               <div className="map-information">
                 <div>
                   <span className="info-label">{t.hero.latitude}</span>
@@ -313,7 +362,6 @@ function App() {
               </div>
             </div>
 
-            {/* TEXTE À CÔTÉ DU PANNEAU */}
             <div className="visual-caption">
               <span>01 — GEO / TECH</span>
               <strong>{t.hero.mapTitle}</strong>
@@ -341,6 +389,128 @@ function App() {
           <a href="#apropos">
             {t.hero.scroll} <span>↓</span>
           </a>
+        </section>
+
+        {/* =================================================
+            5. SECTION À PROPOS
+        ================================================= */}
+
+        <section className="about-section" id="apropos">
+          {/* EN-TÊTE DE LA SECTION */}
+          <div className="about-heading">
+            <div className="about-index">
+              <span className="index-line"></span>
+              {t.about.index}
+            </div>
+
+            <p className="about-eyebrow">{t.about.eyebrow}</p>
+
+            <h2>
+              {t.about.title}
+              <br />
+              <span>{t.about.titleAccent}</span>
+            </h2>
+          </div>
+
+          {/* CONTENU PRINCIPAL */}
+          <div className="about-content">
+            {/* TEXTE DE PRÉSENTATION */}
+            <div className="about-description">
+              <p className="about-intro">{t.about.paragraph}</p>
+
+              <p className="about-text">{t.about.paragraphTwo}</p>
+
+              <div className="about-note">
+                <span className="note-symbol">✳</span>
+                <p>{t.about.note}</p>
+              </div>
+            </div>
+
+            {/* CARNET D'EXPLORATION */}
+            <aside className="about-notebook">
+              <div className="notebook-top">
+                <span>FIELD NOTES / 001</span>
+                <span>GEO × TECH</span>
+              </div>
+
+              <div className="notebook-symbol">
+                <span className="notebook-circle"></span>
+                <span className="notebook-cross">+</span>
+              </div>
+
+              <div className="notebook-details">
+                <div>
+                  <span>{t.about.locationLabel}</span>
+                  <strong>{t.about.location}</strong>
+                </div>
+
+                <div>
+                  <span>{t.about.statusLabel}</span>
+                  <strong>{t.about.status}</strong>
+                </div>
+              </div>
+
+              <div className="notebook-bottom">
+                <span>09°33'N / 01°11'E</span>
+                <span>TOGO</span>
+              </div>
+            </aside>
+          </div>
+
+          {/* TROIS AXES D'EXPLORATION */}
+          <div className="about-dimensions">
+            <div className="dimensions-heading">
+              <span>{t.about.dimensions}</span>
+              <span>01 — 03</span>
+            </div>
+
+            <div className="dimension-grid">
+              {/* AXE 1 : GÉOGRAPHIE */}
+              <article className="dimension-card">
+                <div className="dimension-top">
+                  <span>01 / GEO</span>
+                  <span className="dimension-symbol">⌖</span>
+                </div>
+
+                <h3>{t.about.geographyTitle}</h3>
+                <p>{t.about.geographyText}</p>
+
+                <div className="dimension-line"></div>
+              </article>
+
+              {/* AXE 2 : TECHNOLOGIE */}
+              <article className="dimension-card">
+                <div className="dimension-top">
+                  <span>02 / DEV</span>
+                  <span className="dimension-symbol">⌘</span>
+                </div>
+
+                <h3>{t.about.technologyTitle}</h3>
+                <p>{t.about.technologyText}</p>
+
+                <div className="dimension-line"></div>
+              </article>
+
+              {/* AXE 3 : DATA ET IA */}
+              <article className="dimension-card">
+                <div className="dimension-top">
+                  <span>03 / DATA</span>
+                  <span className="dimension-symbol">◈</span>
+                </div>
+
+                <h3>{t.about.dataTitle}</h3>
+                <p>{t.about.dataText}</p>
+
+                <div className="dimension-line"></div>
+              </article>
+            </div>
+          </div>
+
+          {/* SIGNATURE DE LA SECTION */}
+          <div className="about-footer">
+            <span>{t.about.footer}</span>
+            <span>AR. — 2026 / 2027</span>
+          </div>
         </section>
       </main>
     </div>
