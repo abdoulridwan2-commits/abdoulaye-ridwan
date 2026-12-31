@@ -1,53 +1,55 @@
 /* =====================================================
-   1. VARIABLES DU MODE CLAIR
+   1. IDENTITÉ VISUELLE : MODE CLAIR
 ===================================================== */
 
 :root {
   color-scheme: light;
 
-  --bg: #ffffff;
-  --surface: #f2f6fc;
-  --surface-secondary: #ffffff;
+  --bg: #f8f8f5;
+  --surface: #ffffff;
+  --surface-secondary: #f0f1ed;
 
-  --text: #243047;
-  --heading: #243047;
-  --muted: #718096;
+  --text: #4c5661;
+  --heading: #202d38;
+  --muted: #89929a;
 
-  --primary: #3478d4;
-  --primary-hover: #235eae;
+  --primary: #426d88;
+  --primary-hover: #31566f;
 
-  --border: #e5eaf1;
-  --tag-bg: #ffffff;
+  --border: #e2e5e2;
+  --map-line: rgba(65, 105, 128, 0.25);
+  --map-grid: rgba(65, 105, 128, 0.1);
 
-  --shadow: 0 8px 25px rgba(30, 50, 80, 0.08);
+  --shadow: 0 15px 45px rgba(35, 55, 70, 0.08);
 }
 
 /* =====================================================
-   2. VARIABLES DU MODE SOMBRE
+   2. IDENTITÉ VISUELLE : MODE SOMBRE
 ===================================================== */
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #121722;
-  --surface: #1c2635;
-  --surface-secondary: #202b3b;
+  --bg: #141b20;
+  --surface: #1d2930;
+  --surface-secondary: #25333c;
 
-  --text: #dce4ef;
-  --heading: #f1f5fb;
-  --muted: #a3afc1;
+  --text: #c4cdd1;
+  --heading: #edf2f3;
+  --muted: #91a0a7;
 
-  --primary: #6ba4f5;
-  --primary-hover: #8bb8fa;
+  --primary: #83aec5;
+  --primary-hover: #a3c8dc;
 
-  --border: #344154;
-  --tag-bg: #263347;
+  --border: #34434a;
+  --map-line: rgba(151, 193, 210, 0.3);
+  --map-grid: rgba(151, 193, 210, 0.1);
 
-  --shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  --shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
 }
 
 /* =====================================================
-   3. RÉINITIALISATION GÉNÉRALE
+   3. RÉINITIALISATION
 ===================================================== */
 
 * {
@@ -63,7 +65,9 @@ html {
 body {
   min-width: 320px;
   min-height: 100vh;
+
   font-family: "Segoe UI", Arial, sans-serif;
+
   background: var(--bg);
   color: var(--text);
 
@@ -73,8 +77,14 @@ body {
 }
 
 button,
-a {
+a,
+select {
   font-family: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* =====================================================
@@ -82,7 +92,6 @@ a {
 ===================================================== */
 
 .portfolio {
-  width: 100%;
   min-height: 100vh;
   overflow: hidden;
   background: var(--bg);
@@ -90,17 +99,19 @@ a {
 }
 
 /* =====================================================
-   5. BARRE DE NAVIGATION
+   5. NAVIGATION
 ===================================================== */
 
 .navbar {
   position: relative;
   z-index: 20;
 
-  max-width: 1200px;
+  width: 100%;
+  max-width: 1440px;
   height: 88px;
+
   margin: auto;
-  padding: 0 35px;
+  padding: 0 7%;
 
   display: flex;
   align-items: center;
@@ -109,10 +120,13 @@ a {
   border-bottom: 1px solid var(--border);
 }
 
-/* Logo personnel */
-
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+
   color: var(--heading);
+
   font-size: 28px;
   font-weight: 800;
   letter-spacing: -2px;
@@ -123,7 +137,17 @@ a {
   color: var(--primary);
 }
 
-/* Liens de navigation */
+.logo small {
+  margin-left: 8px;
+
+  color: var(--muted);
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* Liens du menu */
 
 .nav-links {
   display: flex;
@@ -132,374 +156,706 @@ a {
 }
 
 .nav-links a {
+  position: relative;
+
   color: var(--muted);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 13px;
   text-decoration: none;
-  transition: color 0.2s;
+
+  transition: color 0.2s ease;
 }
 
 .nav-links a:hover {
   color: var(--primary);
 }
 
-/* Conteneur des boutons à droite */
+/* Actions de navigation */
 
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
-/* Bouton du thème clair/sombre */
+.language-select {
+  height: 39px;
+  padding: 0 9px;
+
+  color: var(--heading);
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: 5px;
+
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.language-select option {
+  color: var(--heading);
+  background: var(--bg);
+}
 
 .theme-toggle {
-  width: 40px;
-  height: 40px;
+  width: 39px;
+  height: 39px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
+  color: var(--heading);
+  background: var(--surface);
+
   border: 1px solid var(--border);
   border-radius: 50%;
 
-  background: var(--surface);
-  color: var(--heading);
-
-  font-size: 21px;
+  font-size: 19px;
   cursor: pointer;
 
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .theme-toggle:hover {
-  color: var(--primary);
   transform: rotate(15deg);
 }
 
-/* Bouton de contact */
-
 .nav-contact {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  padding: 12px 16px;
 
-  padding: 12px 17px;
-
-  color: #ffffff;
+  color: white;
   background: var(--primary);
 
-  border-radius: 7px;
+  border-radius: 4px;
 
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   text-decoration: none;
 
-  transition: background 0.2s;
+  transition: background 0.2s ease;
 }
 
 .nav-contact:hover {
   background: var(--primary-hover);
 }
 
-/* Bouton du menu mobile */
+.nav-contact span {
+  margin-left: 5px;
+}
 
 .menu-toggle {
   display: none;
 
-  border: none;
-  background: transparent;
   color: var(--heading);
+  background: transparent;
+  border: none;
 
-  font-size: 25px;
+  font-size: 24px;
   cursor: pointer;
 }
 
 /* =====================================================
-   6. SECTION D'ACCUEIL
+   6. STRUCTURE DE LA PAGE D'ACCUEIL
 ===================================================== */
 
 .hero-section {
-  max-width: 1200px;
-  min-height: 650px;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 690px;
 
   margin: auto;
-  padding: 90px 35px;
+  padding: 85px 7% 75px;
 
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 0.95fr 1.05fr;
   align-items: center;
-
-  gap: 65px;
+  gap: 7%;
 }
 
 .hero-content {
-  max-width: 610px;
+  max-width: 600px;
 }
 
-/* Indicateur de bienvenue */
+/* =====================================================
+   7. IDENTITÉ ET PRÉSENTATION
+===================================================== */
 
-.availability {
-  display: inline-flex;
+.hero-index {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 40px;
+
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.index-line {
+  width: 32px;
+  height: 1px;
+  background: var(--primary);
+}
+
+.hero-location {
+  display: flex;
   align-items: center;
   gap: 9px;
 
-  padding: 9px 14px;
-  margin-bottom: 28px;
+  margin-bottom: 18px;
 
-  border: 1px solid var(--border);
-  border-radius: 30px;
-
-  color: var(--muted);
-  font-size: 12px;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
 }
 
-.status-dot {
-  width: 8px;
-  height: 8px;
-
-  background: #3ca77a;
-  border-radius: 50%;
+.location-marker {
+  font-size: 10px;
 }
 
-/* Textes de présentation */
-
-.hero-intro {
+.hero-greeting {
   color: var(--muted);
-  font-size: 18px;
+  font-size: clamp(21px, 2.4vw, 30px);
+  font-weight: 400;
+
   margin-bottom: 8px;
 }
 
 .hero-content h1 {
   color: var(--heading);
-  font-size: clamp(42px, 5vw, 65px);
-  line-height: 1.12;
-  letter-spacing: -3px;
-  margin-bottom: 18px;
+
+  font-size: clamp(55px, 6.3vw, 88px);
+  line-height: 0.99;
+  letter-spacing: -5px;
+
+  margin-bottom: 30px;
 }
 
 .hero-content h1 span {
   color: var(--primary);
 }
 
-.hero-content h2 {
+/* Présentation du parcours */
+
+.hero-profession {
+  padding-left: 16px;
+  margin-bottom: 22px;
+
+  border-left: 2px solid var(--primary);
+}
+
+.hero-profession p {
   color: var(--heading);
-  font-size: 22px;
-  font-weight: 500;
-  line-height: 1.5;
-  margin-bottom: 20px;
+  font-size: 16px;
+  line-height: 1.8;
+  font-weight: 600;
 }
 
 .hero-description {
-  max-width: 540px;
+  max-width: 490px;
 
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.9;
 
-  margin-bottom: 28px;
+  margin-bottom: 30px;
 }
 
 /* =====================================================
-   7. BOUTONS DE LA SECTION D'ACCUEIL
+   8. BOUTONS
 ===================================================== */
 
 .hero-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 13px;
+  gap: 12px;
 }
 
 .primary-button,
 .secondary-button {
+  min-height: 47px;
+  padding: 0 18px;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
 
-  padding: 14px 19px;
-
-  border-radius: 7px;
-
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   text-decoration: none;
 
-  transition: all 0.2s;
+  transition: all 0.2s ease;
 }
 
 .primary-button {
   color: #ffffff;
   background: var(--primary);
+  border: 1px solid var(--primary);
 }
 
 .primary-button:hover {
   background: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 
 .secondary-button {
   color: var(--heading);
+  background: transparent;
   border: 1px solid var(--border);
-  background: var(--surface-secondary);
 }
 
 .secondary-button:hover {
   border-color: var(--primary);
-  background: var(--surface);
-}
-
-/* =====================================================
-   8. RÉSEAUX SOCIAUX
-===================================================== */
-
-.social-links {
-  display: flex;
-  gap: 23px;
-  margin-top: 35px;
-}
-
-.social-links a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  color: var(--muted);
-  font-size: 13px;
-  text-decoration: none;
-
-  transition: color 0.2s;
-}
-
-.social-links a:hover {
   color: var(--primary);
 }
 
-.social-icon {
+.hero-signature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 48px;
+
+  color: var(--muted);
+  font-size: 9px;
   font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.signature-line {
+  width: 25px;
+  height: 1px;
+  background: var(--primary);
 }
 
 /* =====================================================
-   9. BLOC VISUEL SANS PHOTO
+   9. PANNEAU CARTOGRAPHIQUE
 ===================================================== */
 
 .hero-visual {
   position: relative;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  width: 100%;
+  max-width: 590px;
+  margin-left: auto;
 }
 
-.visual-card {
-  /* Sert de référence au positionnement de l'étiquette. */
+.map-panel {
   position: relative;
-
-  width: 100%;
-  max-width: 430px;
-  min-height: 390px;
-
-  /* On réserve de la place en bas pour l'étiquette. */
-  padding: 35px 35px 75px;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  padding: 20px;
 
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 18px;
 
-  transition:
-    background 0.3s ease,
-    border 0.3s ease;
+  box-shadow: var(--shadow);
 }
 
-.visual-label {
+/* En-tête de la carte */
+
+.map-top {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 16px;
+
   color: var(--muted);
-  font-size: 11px;
+  font-size: 9px;
   font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.map-number {
+  color: var(--primary);
+}
+
+/* =====================================================
+   10. CARTE ET LIGNES TOPOGRAPHIQUES
+===================================================== */
+
+.topographic-map {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  height: 370px;
+
+  overflow: hidden;
+
+  background-color: var(--surface-secondary);
+  border: 1px solid var(--border);
+}
+
+/* Grille de coordonnées */
+
+.map-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background-image:
+    linear-gradient(var(--map-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--map-grid) 1px, transparent 1px);
+
+  background-size: 42px 42px;
+}
+
+/* Illustration topographique */
+
+.contour-lines {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  fill: none;
+  stroke: var(--map-line);
+  stroke-width: 1.3;
+
+  z-index: -1;
+}
+
+.contour-lines path:nth-child(even) {
+  stroke-dasharray: 5 4;
+}
+
+/* Coordonnées dans la carte */
+
+.map-coordinate {
+  position: absolute;
+
+  color: var(--muted);
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.coordinate-one {
+  top: 18px;
+  left: 18px;
+}
+
+.coordinate-two {
+  right: 18px;
+  bottom: 18px;
+}
+
+/* Marqueur géographique */
+
+.map-marker {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transform: translate(-50%, -50%);
+}
+
+.marker-pulse {
+  position: absolute;
+  inset: 0;
+
+  border: 1px solid var(--primary);
+  border-radius: 50%;
+
+  animation: pulse 2.5s infinite;
+}
+
+.marker-center {
+  width: 12px;
+  height: 12px;
+
+  background: var(--primary);
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* Nom du lieu */
+
+.map-place {
+  position: absolute;
+  top: calc(48% + 37px);
+  left: 50%;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  transform: translateX(-50%);
+
+  color: var(--heading);
+  font-size: 11px;
+  font-weight: 800;
   letter-spacing: 2px;
 }
 
-.visual-symbol {
-  display: block;
+.place-dot {
+  width: 6px;
+  height: 6px;
 
-  color: var(--primary);
-  font-size: 65px;
-  font-weight: 800;
-
-  margin-bottom: 25px;
+  background: var(--primary);
+  border-radius: 50%;
 }
 
-.visual-main h3 {
-  color: var(--heading);
-  font-size: 31px;
-  line-height: 1.45;
+.map-place small {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+
+  width: max-content;
+
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 1px;
+
+  transform: translateX(-50%);
+}
+
+/* Boussole */
+
+.compass {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+
+  color: var(--primary);
+  font-size: 10px;
   font-weight: 700;
 }
 
-/* Catégories en bas de la carte */
-
-.visual-footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
+.compass-arrow {
+  font-size: 20px;
 }
 
-.visual-footer span {
-  padding: 8px 11px;
+/* Échelle cartographique */
 
+.map-scale {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.map-scale span {
+  width: 45px;
+  height: 4px;
+
+  border-left: 1px solid var(--muted);
+  border-right: 1px solid var(--muted);
+  border-top: 1px solid var(--muted);
+}
+
+.map-scale small {
   color: var(--muted);
-  background: var(--tag-bg);
-
-  border-radius: 20px;
-  font-size: 10px;
+  font-size: 8px;
 }
 
 /* =====================================================
-   10. ÉTIQUETTE DE LOCALISATION
+   11. INFORMATIONS CARTOGRAPHIQUES
 ===================================================== */
 
-.floating-tag {
-  /* Positionnement par rapport à visual-card. */
-  position: absolute;
+.map-information {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
 
-  right: 20px;
-  bottom: 18px;
+  padding-top: 20px;
+}
 
-  padding: 10px 14px;
+.map-information > div:not(.map-status) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
 
-  color: var(--text);
-  background: var(--surface-secondary);
+.info-label {
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
 
-  border: 1px solid var(--border);
-  border-radius: 10px;
+.map-information strong {
+  color: var(--heading);
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 600;
+}
 
-  font-size: 12px;
-  white-space: nowrap;
+.map-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
 
-  box-shadow: var(--shadow);
-  z-index: 2;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 0.8px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+
+  background: #6b9b7d;
+  border-radius: 50%;
 }
 
 /* =====================================================
-   11. RESPONSIVE : TABLETTES ET PETITS ÉCRANS
+   12. SIGNATURE DU PANNEAU
+===================================================== */
+
+.visual-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+
+  margin-top: 18px;
+
+  color: var(--heading);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.visual-caption span {
+  margin-bottom: 8px;
+
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.visual-caption strong:last-child {
+  color: var(--primary);
+}
+
+/* =====================================================
+   13. BANDEAU DES DOMAINES
+===================================================== */
+
+.discipline-strip {
+  width: 100%;
+  max-width: 1440px;
+
+  margin: auto;
+  padding: 23px 7%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.discipline-strip > span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.discipline-strip > div {
+  color: var(--heading);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.discipline-strip > div span {
+  margin-right: 8px;
+  color: var(--primary);
+  font-family: monospace;
+}
+
+.discipline-strip > a {
+  color: var(--primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+/* =====================================================
+   14. TABLETTES
+===================================================== */
+
+@media (max-width: 1050px) {
+  .navbar {
+    padding: 0 4%;
+  }
+
+  .nav-links {
+    gap: 17px;
+  }
+
+  .hero-section {
+    padding-right: 4%;
+    padding-left: 4%;
+    gap: 4%;
+  }
+
+  .hero-content h1 {
+    font-size: 60px;
+  }
+
+  .discipline-strip {
+    padding-right: 4%;
+    padding-left: 4%;
+  }
+}
+
+/* =====================================================
+   15. ÉCRANS MOYENS ET MENU MOBILE
 ===================================================== */
 
 @media (max-width: 850px) {
   .navbar {
-    height: 75px;
-    padding: 0 22px;
+    height: 76px;
+    padding: 0 25px;
   }
-
-  /* Menu caché par défaut */
 
   .nav-links {
     display: none;
 
     position: absolute;
-    top: 75px;
+    top: 76px;
     left: 0;
 
     width: 100%;
@@ -507,13 +863,11 @@ a {
 
     flex-direction: column;
     align-items: flex-start;
-    gap: 22px;
+    gap: 23px;
 
     background: var(--bg);
     border-bottom: 1px solid var(--border);
   }
-
-  /* Affichage du menu quand il est actif */
 
   .nav-links.active {
     display: flex;
@@ -530,48 +884,77 @@ a {
 
   .hero-section {
     grid-template-columns: 1fr;
-    padding: 65px 25px;
-    gap: 55px;
+    gap: 65px;
+
+    padding: 70px 7%;
   }
 
   .hero-content {
-    max-width: 100%;
+    max-width: 650px;
   }
 
   .hero-visual {
-    width: 100%;
+    max-width: 650px;
+    margin: auto;
+  }
+
+  .discipline-strip {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 }
 
 /* =====================================================
-   12. RESPONSIVE : TÉLÉPHONES
+   16. TÉLÉPHONES
 ===================================================== */
 
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .navbar {
-    padding: 0 17px;
+    padding: 0 16px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .logo small {
+    font-size: 8px;
   }
 
   .nav-actions {
-    margin-right: 10px;
     gap: 7px;
+    margin-right: 10px;
+  }
+
+  .nav-contact {
+    display: none;
   }
 
   .hero-section {
     padding: 55px 20px;
+    gap: 45px;
+  }
+
+  .hero-index {
+    font-size: 8px;
+    letter-spacing: 1px;
   }
 
   .hero-content h1 {
-    font-size: 43px;
-    letter-spacing: -2px;
+    font-size: clamp(47px, 12vw, 62px);
+    letter-spacing: -3px;
   }
 
-  .hero-content h2 {
-    font-size: 19px;
+  .hero-greeting {
+    font-size: 21px;
+  }
+
+  .hero-profession p {
+    font-size: 14px;
   }
 
   .hero-description {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .hero-buttons {
@@ -583,66 +966,77 @@ a {
     width: 100%;
   }
 
-  .visual-card {
-    min-height: 350px;
-    padding: 25px 25px 70px;
+  .hero-signature {
+    font-size: 7px;
+    letter-spacing: 1px;
   }
 
-  .visual-main h3 {
-    font-size: 26px;
+  .map-panel {
+    padding: 12px;
   }
 
-  /* Position de l'étiquette sur téléphone */
-
-  .floating-tag {
-    right: 12px;
-    bottom: 12px;
-    padding: 9px 11px;
-    font-size: 10px;
+  .topographic-map {
+    height: 300px;
   }
 
-  .language-select {
-    padding: 0 5px;
-    font-size: 11px;
+  .map-information {
+    justify-content: flex-start;
   }
 
-  .theme-toggle {
-    width: 36px;
-    height: 36px;
+  .map-status {
+    width: 100%;
+  }
+
+  .visual-caption {
+    font-size: 15px;
+  }
+
+  .discipline-strip {
+    padding: 22px 15px;
+    gap: 18px;
+  }
+
+  .discipline-strip > span,
+  .discipline-strip > a {
+    width: 100%;
+    text-align: center;
   }
 }
 
 /* =====================================================
-   13. SÉLECTEUR DE LANGUE
+   17. PETITS TÉLÉPHONES
 ===================================================== */
 
-.language-select {
-  height: 40px;
-  padding: 0 9px;
+@media (max-width: 360px) {
+  .theme-toggle {
+    width: 34px;
+    height: 34px;
+  }
 
-  color: var(--heading);
-  background: var(--surface-secondary);
+  .language-select {
+    height: 34px;
+  }
 
-  border: 1px solid var(--border);
-  border-radius: 7px;
+  .hero-content h1 {
+    font-size: 44px;
+  }
 
-  font-size: 12px;
-  font-weight: 600;
-
-  cursor: pointer;
-  outline: none;
-
-  transition:
-    border-color 0.2s,
-    background 0.2s;
+  .topographic-map {
+    height: 260px;
+  }
 }
 
-.language-select:hover,
-.language-select:focus {
-  border-color: var(--primary);
-}
+/* =====================================================
+   18. ACCESSIBILITÉ : RÉDUCTION DES ANIMATIONS
+===================================================== */
 
-.language-select option {
-  color: var(--heading);
-  background: var(--bg);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
