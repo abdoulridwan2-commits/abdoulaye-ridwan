@@ -1370,3 +1370,256 @@ a {
     font-size: 9px;
   }
 }
+
+/* =====================================================
+   19. SECTION EXPERTISES — GEO × TECH
+===================================================== */
+
+.skills-section {
+  padding: 110px 8%;
+  background: var(--surface-secondary);
+  border-top: 1px solid var(--border);
+}
+
+/* En-tête */
+.skills-index {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.skills-eyebrow {
+  margin-top: 42px;
+
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.skills-heading h2 {
+  margin-top: 16px;
+
+  color: var(--text);
+  font-size: clamp(38px, 6vw, 76px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -3px;
+}
+
+.skills-heading h2 span {
+  color: var(--primary);
+}
+
+.skills-introduction {
+  max-width: 620px;
+  margin-top: 25px;
+
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* Liste des expertises */
+.skills-list {
+  margin-top: 65px;
+  border-top: 1px solid var(--border);
+}
+
+.skill-item {
+  display: grid;
+  grid-template-columns: 0.55fr 2fr 0.9fr;
+  align-items: start;
+  gap: 35px;
+
+  padding: 35px 0;
+
+  border-bottom: 1px solid var(--border);
+
+  transition:
+    padding 0.3s ease,
+    background 0.3s ease;
+}
+
+.skill-item:hover {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+/* Référence du domaine */
+.skill-reference {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skill-number {
+  color: var(--primary);
+  font-family: monospace;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.skill-code {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+/* Description */
+.skill-main h3 {
+  color: var(--heading);
+  font-size: clamp(19px, 2.2vw, 27px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.skill-main p {
+  max-width: 620px;
+  margin-top: 13px;
+
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* Étiquettes des compétences */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 20px;
+}
+
+.skill-tags span {
+  padding: 7px 10px;
+
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* Statut du domaine */
+.skill-status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+
+  padding-top: 8px;
+
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.6;
+}
+
+.skill-status-dot {
+  flex-shrink: 0;
+
+  width: 7px;
+  height: 7px;
+
+  background: var(--primary);
+  border-radius: 50%;
+}
+
+/* Signature */
+.skills-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-top: 50px;
+  padding-top: 20px;
+
+  border-top: 1px solid var(--border);
+
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* =====================================================
+   20. RESPONSIVE — EXPERTISES
+===================================================== */
+
+@media (max-width: 850px) {
+  .skills-section {
+    padding: 85px 6%;
+  }
+
+  .skill-item {
+    grid-template-columns: 0.4fr 1.6fr;
+    gap: 25px;
+  }
+
+  .skill-status {
+    grid-column: 2;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .skills-section {
+    padding: 70px 5%;
+  }
+
+  .skills-heading h2 {
+    letter-spacing: -1.5px;
+  }
+
+  .skills-introduction {
+    font-size: 14px;
+  }
+
+  .skills-list {
+    margin-top: 45px;
+  }
+
+  .skill-item {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 28px 0;
+  }
+
+  .skill-reference {
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .skill-number {
+    font-size: 23px;
+  }
+
+  .skill-main h3 {
+    font-size: 21px;
+  }
+
+  .skill-main p {
+    font-size: 13px;
+  }
+
+  .skill-status {
+    grid-column: 1;
+  }
+
+  .skills-footer {
+    flex-direction: column;
+    line-height: 1.8;
+  }
+}

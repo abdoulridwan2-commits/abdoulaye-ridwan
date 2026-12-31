@@ -66,6 +66,70 @@ const translations = {
         "Explorer les données, l'analyse et l'intelligence artificielle pour produire des informations utiles à la décision.",
       footer: "OBSERVER · APPRENDRE · CONSTRUIRE",
     },
+
+    // Nouvelle section : expertises
+    skills: {
+      index: "03 / EXPERTISES",
+      eyebrow: "MES DOMAINES DE TRAVAIL",
+      title: "Des connaissances",
+      titleAccent: "en construction.",
+      introduction:
+        "Un profil à la croisée de la géographie et de la technologie. Voici les domaines que j'étudie, que je pratique et que je développe progressivement.",
+      practice: "EN PRATIQUE",
+      learning: "EN APPRENTISSAGE",
+      academic: "FORMATION UNIVERSITAIRE",
+      developing: "EN DÉVELOPPEMENT",
+
+      items: [
+        {
+          number: "01",
+          code: "GEO / SPATIAL",
+          title: "Géographie & analyse spatiale",
+          description:
+            "Étudier les territoires, comprendre les dynamiques spatiales et explorer les données géographiques pour mieux analyser l'espace.",
+          status: "FORMATION UNIVERSITAIRE",
+          tags: ["Géographie", "Territoires", "Analyse spatiale"],
+        },
+        {
+          number: "02",
+          code: "MAP / CARTO",
+          title: "Cartographie",
+          description:
+            "Développer mes compétences en représentation cartographique, lecture de cartes et visualisation des phénomènes géographiques.",
+          status: "EN APPRENTISSAGE",
+          tags: ["Cartographie", "Cartes thématiques", "SIG"],
+        },
+        {
+          number: "03",
+          code: "WEB / FULL STACK",
+          title: "Développement Full Stack",
+          description:
+            "Concevoir des interfaces web et construire progressivement des applications avec des technologies frontend et backend.",
+          status: "EN PRATIQUE",
+          tags: ["HTML / CSS", "JavaScript / React", "Python / Django"],
+        },
+        {
+          number: "04",
+          code: "PRODUCT / BUILD",
+          title: "Product Engineering",
+          description:
+            "Apprendre à transformer un besoin concret en produit numérique : réflexion, conception, développement, tests et amélioration.",
+          status: "EN DÉVELOPPEMENT",
+          tags: ["Conception", "Architecture", "Amélioration produit"],
+        },
+        {
+          number: "05",
+          code: "DATA / AI",
+          title: "Data & Intelligence artificielle",
+          description:
+            "Explorer l'analyse de données, leur visualisation et les possibilités de l'intelligence artificielle dans les solutions numériques.",
+          status: "EN APPRENTISSAGE",
+          tags: ["Python", "Analyse de données", "IA"],
+        },
+      ],
+
+      footer: "APPRENDRE · EXPÉRIMENTER · PROGRESSER",
+    },
   },
 
   en: {
@@ -127,6 +191,70 @@ const translations = {
       dataText:
         "Exploring data, analytics and artificial intelligence to produce useful information for decision-making.",
       footer: "OBSERVE · LEARN · BUILD",
+    },
+
+    // New section: expertise
+    skills: {
+      index: "03 / EXPERTISE",
+      eyebrow: "MY AREAS OF WORK",
+      title: "Knowledge",
+      titleAccent: "in progress.",
+      introduction:
+        "A profile at the intersection of geography and technology. These are the fields I study, practice and progressively develop.",
+      practice: "IN PRACTICE",
+      learning: "LEARNING",
+      academic: "UNIVERSITY STUDIES",
+      developing: "IN DEVELOPMENT",
+
+      items: [
+        {
+          number: "01",
+          code: "GEO / SPATIAL",
+          title: "Geography & Spatial Analysis",
+          description:
+            "Studying territories, understanding spatial dynamics and exploring geographic data to better analyze space.",
+          status: "UNIVERSITY STUDIES",
+          tags: ["Geography", "Territories", "Spatial analysis"],
+        },
+        {
+          number: "02",
+          code: "MAP / CARTO",
+          title: "Cartography",
+          description:
+            "Developing skills in cartographic representation, map reading and visualization of geographic phenomena.",
+          status: "LEARNING",
+          tags: ["Cartography", "Thematic maps", "GIS"],
+        },
+        {
+          number: "03",
+          code: "WEB / FULL STACK",
+          title: "Full Stack Development",
+          description:
+            "Designing web interfaces and progressively building applications using frontend and backend technologies.",
+          status: "IN PRACTICE",
+          tags: ["HTML / CSS", "JavaScript / React", "Python / Django"],
+        },
+        {
+          number: "04",
+          code: "PRODUCT / BUILD",
+          title: "Product Engineering",
+          description:
+            "Learning to turn a real need into a digital product through research, design, development, testing and improvement.",
+          status: "IN DEVELOPMENT",
+          tags: ["Product design", "Architecture", "Product improvement"],
+        },
+        {
+          number: "05",
+          code: "DATA / AI",
+          title: "Data & Artificial Intelligence",
+          description:
+            "Exploring data analysis, visualization and the possibilities of artificial intelligence in digital solutions.",
+          status: "LEARNING",
+          tags: ["Python", "Data analysis", "AI"],
+        },
+      ],
+
+      footer: "LEARN · EXPERIMENT · PROGRESS",
     },
   },
 };
@@ -245,7 +373,6 @@ function App() {
         ================================================= */}
 
         <section className="hero-section" id="accueil">
-          {/* COLONNE GAUCHE : IDENTITÉ */}
           <div className="hero-content">
             <div className="hero-index">
               <span className="index-line"></span>
@@ -282,7 +409,6 @@ function App() {
               </a>
             </div>
 
-            {/* SIGNATURE PERSONNELLE */}
             <div className="hero-signature">
               <span className="signature-line"></span>
               <span>GEOGRAPHY × TECHNOLOGY × INNOVATION</span>
@@ -297,7 +423,6 @@ function App() {
                 <span className="map-number">01 / 05</span>
               </div>
 
-              {/* CARTE TOPOGRAPHIQUE */}
               <div className="topographic-map">
                 <svg
                   className="contour-lines"
@@ -396,7 +521,6 @@ function App() {
         ================================================= */}
 
         <section className="about-section" id="apropos">
-          {/* EN-TÊTE DE LA SECTION */}
           <div className="about-heading">
             <div className="about-index">
               <span className="index-line"></span>
@@ -412,9 +536,7 @@ function App() {
             </h2>
           </div>
 
-          {/* CONTENU PRINCIPAL */}
           <div className="about-content">
-            {/* TEXTE DE PRÉSENTATION */}
             <div className="about-description">
               <p className="about-intro">{t.about.paragraph}</p>
 
@@ -426,7 +548,6 @@ function App() {
               </div>
             </div>
 
-            {/* CARNET D'EXPLORATION */}
             <aside className="about-notebook">
               <div className="notebook-top">
                 <span>FIELD NOTES / 001</span>
@@ -457,7 +578,6 @@ function App() {
             </aside>
           </div>
 
-          {/* TROIS AXES D'EXPLORATION */}
           <div className="about-dimensions">
             <div className="dimensions-heading">
               <span>{t.about.dimensions}</span>
@@ -465,7 +585,6 @@ function App() {
             </div>
 
             <div className="dimension-grid">
-              {/* AXE 1 : GÉOGRAPHIE */}
               <article className="dimension-card">
                 <div className="dimension-top">
                   <span>01 / GEO</span>
@@ -478,7 +597,6 @@ function App() {
                 <div className="dimension-line"></div>
               </article>
 
-              {/* AXE 2 : TECHNOLOGIE */}
               <article className="dimension-card">
                 <div className="dimension-top">
                   <span>02 / DEV</span>
@@ -491,7 +609,6 @@ function App() {
                 <div className="dimension-line"></div>
               </article>
 
-              {/* AXE 3 : DATA ET IA */}
               <article className="dimension-card">
                 <div className="dimension-top">
                   <span>03 / DATA</span>
@@ -506,10 +623,71 @@ function App() {
             </div>
           </div>
 
-          {/* SIGNATURE DE LA SECTION */}
           <div className="about-footer">
             <span>{t.about.footer}</span>
             <span>AR. — 2026 / 2027</span>
+          </div>
+        </section>
+
+        {/* =================================================
+            6. SECTION EXPERTISES
+        ================================================= */}
+
+        <section className="skills-section" id="competences">
+          {/* EN-TÊTE DE LA SECTION */}
+          <div className="skills-heading">
+            <div className="skills-index">
+              <span className="index-line"></span>
+              {t.skills.index}
+            </div>
+
+            <p className="skills-eyebrow">{t.skills.eyebrow}</p>
+
+            <h2>
+              {t.skills.title}
+              <br />
+              <span>{t.skills.titleAccent}</span>
+            </h2>
+
+            <p className="skills-introduction">{t.skills.introduction}</p>
+          </div>
+
+          {/* LISTE DES DOMAINES */}
+          <div className="skills-list">
+            {t.skills.items.map((item) => (
+              <article className="skill-item" key={item.number}>
+                {/* Numéro et code du domaine */}
+                <div className="skill-reference">
+                  <span className="skill-number">{item.number}</span>
+                  <span className="skill-code">{item.code}</span>
+                </div>
+
+                {/* Description du domaine */}
+                <div className="skill-main">
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+
+                  {/* Technologies et notions associées */}
+                  <div className="skill-tags">
+                    {item.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Statut réel du domaine */}
+                <div className="skill-status">
+                  <span className="skill-status-dot"></span>
+                  <span>{item.status}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* SIGNATURE DE LA SECTION */}
+          <div className="skills-footer">
+            <span>{t.skills.footer}</span>
+            <span>AR. — 03 / 05</span>
           </div>
         </section>
       </main>
