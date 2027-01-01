@@ -23,7 +23,7 @@ const translations = {
       title: "Comprendre les espaces.",
       profession: "Construire le numérique.",
       description:
-        "Je suis étudiant en géographie ; développeur Full Stack; Pruduct engeneer; Data analystic/AI junior. Je m'intéresse aux liens entre territoires, données et technologies pour imaginer des solutions utiles.",
+        "Je suis étudiant en géographie à l’Université de Kara et développeur Full Stack autodidacte. Je m’intéresse aux liens entre territoires, données et technologies pour imaginer des solutions utiles.",
       projects: "Explorer mes projets",
       contact: "Entrer en contact",
       discipline: "MON UNIVERS",
@@ -46,7 +46,7 @@ const translations = {
       title: "Entre territoires",
       titleAccent: "et technologies.",
       paragraph:
-        "Je suis étudiant en géographie à l'Université de Kara et développeur Full Stack; Pruduct engeneer; Data analystic/AI junior au Togo.",
+        "Je suis étudiant en géographie à l’Université de Kara et développeur Full Stack autodidacte au Togo. Je m’intéresse aussi au Product Engineering, à l’analyse de données et à l’intelligence artificielle.",
       paragraphTwo:
         "Mon parcours se construit autour de deux univers complémentaires : comprendre les territoires et apprendre à concevoir des solutions numériques. Je m'intéresse particulièrement à la manière dont les données et les technologies peuvent aider à mieux observer, analyser et valoriser notre environnement.",
       note: "Un parcours en évolution, guidé par la curiosité et l'apprentissage continu.",
@@ -67,7 +67,7 @@ const translations = {
       footer: "OBSERVER · APPRENDRE · CONSTRUIRE",
     },
 
-    // Nouvelle section : expertises
+    // Domaines étudiés et pratiqués progressivement.
     skills: {
       index: "03 / EXPERTISES",
       eyebrow: "MES DOMAINES DE TRAVAIL",
@@ -129,6 +129,136 @@ const translations = {
       ],
 
       footer: "APPRENDRE · EXPÉRIMENTER · PROGRESSER",
+    },
+
+    // Projets présentés dans le portfolio.
+    projects: {
+      index: "04 / PROJETS",
+      eyebrow: "SÉLECTION DE RÉALISATIONS",
+      title: "Des idées",
+      titleAccent: "en action.",
+      introduction:
+        "Des projets autour de la donnée, de la géographie et du développement web. Chaque statut reflète l'état réel du travail.",
+      completed: "RÉALISÉ",
+      inProgress: "EN DÉVELOPPEMENT",
+      learning: "EN APPRENTISSAGE",
+      github: "Voir le code",
+      live: "Voir le projet",
+      profile: "Découvrir tous mes projets sur GitHub",
+      footer: "EXPLORER · CONSTRUIRE · AMÉLIORER",
+
+      groups: [
+        {
+          id: "data",
+          title: "Data, géographie & IA",
+          code: "01 / DATA & GEO",
+          items: [
+            {
+              name: "Togo Digital Access",
+              description:
+                "Explorer l'accès aux télécommunications et aux services numériques afin d'aider à orienter les investissements par préfecture.",
+              stack: ["Streamlit", "Folium", "GeoPandas"],
+              status: "completed",
+              repo: "https://github.com/abdoulridwan2-commits/Togo_Digital_Access",
+            },
+            {
+              name: "Énergie au Togo",
+              description:
+                "Tableau de bord consacré à l'accès à l'électricité, aux énergies propres et aux ressources forestières.",
+              stack: ["Streamlit", "Plotly", "Folium"],
+              status: "completed",
+              repo: "https://github.com/abdoulridwan2-commits/defis2-energie-togo",
+            },
+            {
+              name: "Boussole Santé Togo",
+              description:
+                "Assistant d'orientation santé conçu pour faciliter l'accès à des informations utiles, sans remplacer l'avis d'un professionnel de santé.",
+              stack: ["IA", "WhatsApp"],
+              status: "completed",
+              repo: "https://github.com/abdoulridwan2-commits/boussole-sante-togo",
+            },
+            {
+              name: "Éducation au Togo",
+              description:
+                "Tableau de bord d'exploration des données liées à la formation et à l'emploi.",
+              stack: ["Streamlit", "Pandas", "Plotly"],
+              status: "completed",
+              repo: "https://github.com/abdoulridwan2-commits/defis2-education-togo",
+            },
+            {
+              name: "AgriVision Togo",
+              description:
+                "Projet réalisé dans le cadre d'un Data Challenge. Le travail a été commencé, mais n'est pas encore terminé.",
+              stack: ["Data", "Agriculture"],
+              status: "inProgress",
+            },
+            {
+              name: "Premiers travaux de cartographie",
+              description:
+                "Première prise en main de QGIS : récupération de données OpenStreetMap et représentation de points pour cinq villes du Togo. L'apprentissage se poursuit.",
+              stack: ["QGIS", "OpenStreetMap", "SIG"],
+              status: "learning",
+            },
+          ],
+        },
+
+        {
+          id: "web",
+          title: "Développement web",
+          code: "02 / WEB PRODUCTS",
+          items: [
+            {
+              name: "Domi",
+              description:
+                "Plateforme immobilière pour faciliter la recherche et la publication d'annonces de logements, boutiques et terrains au Togo.",
+              stack: ["React", "Vite", "Django REST"],
+              status: "inProgress",
+              liveUrl: "https://domi-frontend-tau.vercel.app",
+              repo: "https://github.com/abdoulridwan2-commits/domi-frontend",
+              backend: "https://github.com/abdoulridwan2-commits/domi-backend",
+            },
+            {
+              name: "NEXORA",
+              description:
+                "Plateforme en construction pour accompagner les fonctionnaires dans la préparation de la retraite et le développement de projets entrepreneuriaux.",
+              stack: ["React", "Vite"],
+              status: "inProgress",
+              liveUrl: "https://nexora-navy-rho.vercel.app/",
+              repo: "https://github.com/abdoulridwan2-commits/NEXORA",
+            },
+            {
+              name: "Gestion-Stock",
+              description:
+                "Application de gestion des produits et des mouvements de stock destinée aux petits commerces.",
+              stack: ["React", "Django REST"],
+              status: "inProgress",
+              repo: "https://github.com/abdoulridwan2-commits/gestion-stock",
+            },
+            {
+              name: "Rido",
+              description:
+                "Projet AgriTech développé en collaboration, actuellement en cours de construction.",
+              stack: ["React", "Django"],
+              status: "inProgress",
+              repo: "https://github.com/abdoulridwan2-commits/rido",
+            },
+            {
+              name: "TogoSkills",
+              description:
+                "Projet de plateforme développé en collaboration et actuellement en développement.",
+              stack: ["Développement web"],
+              status: "inProgress",
+            },
+            {
+              name: "Coffre-fort numérique",
+              description:
+                "Projet d'application JavaScript pour organiser et protéger des informations numériques. Développement en cours.",
+              stack: ["JavaScript"],
+              status: "inProgress",
+            },
+          ],
+        },
+      ],
     },
   },
 
@@ -193,7 +323,7 @@ const translations = {
       footer: "OBSERVE · LEARN · BUILD",
     },
 
-    // New section: expertise
+    // Expertise areas presented in English.
     skills: {
       index: "03 / EXPERTISE",
       eyebrow: "MY AREAS OF WORK",
@@ -255,6 +385,136 @@ const translations = {
       ],
 
       footer: "LEARN · EXPERIMENT · PROGRESS",
+    },
+
+    // Projects displayed in the English version.
+    projects: {
+      index: "04 / PROJECTS",
+      eyebrow: "SELECTED WORK",
+      title: "Ideas",
+      titleAccent: "into action.",
+      introduction:
+        "Projects exploring data, geography and web development. Each status reflects the current state of the work.",
+      completed: "COMPLETED",
+      inProgress: "IN DEVELOPMENT",
+      learning: "LEARNING",
+      github: "View code",
+      live: "View project",
+      profile: "Explore all my projects on GitHub",
+      footer: "EXPLORE · BUILD · IMPROVE",
+
+      groups: [
+        {
+          id: "data",
+          title: "Data, geography & AI",
+          code: "01 / DATA & GEO",
+          items: [
+            {
+              name: "Togo Digital Access",
+              description:
+                "Exploring access to telecommunications and digital services to help guide investment priorities by prefecture.",
+              stack: ["Streamlit", "Folium", "GeoPandas"],
+              status: "completed",
+              repo: "https://github.com/abdoulridwan2-commits/Togo_Digital_Access",
+            },
+            {
+              name: "Energy in Togo",
+              description:
+                "A dashboard exploring access to electricity, clean energy and forest resources.",
+              stack: ["Streamlit", "Plotly", "Folium"],
+              status: "completed",
+              repo: "https://github.com/abdoulridwan2-commits/defis2-energie-togo",
+            },
+            {
+              name: "Boussole Santé Togo",
+              description:
+                "A health information and orientation assistant designed to provide useful guidance, not replace a healthcare professional.",
+              stack: ["AI", "WhatsApp"],
+              status: "completed",
+              repo: "https://github.com/abdoulridwan2-commits/boussole-sante-togo",
+            },
+            {
+              name: "Education in Togo",
+              description:
+                "A dashboard exploring data related to education and employment.",
+              stack: ["Streamlit", "Pandas", "Plotly"],
+              status: "completed",
+              repo: "https://github.com/abdoulridwan2-commits/defis2-education-togo",
+            },
+            {
+              name: "AgriVision Togo",
+              description:
+                "A project started as part of a Data Challenge. Work has begun but is not yet finished.",
+              stack: ["Data", "Agriculture"],
+              status: "inProgress",
+            },
+            {
+              name: "First cartography exercises",
+              description:
+                "First steps with QGIS: retrieving OpenStreetMap data and plotting points for five cities in Togo. Learning is ongoing.",
+              stack: ["QGIS", "OpenStreetMap", "GIS"],
+              status: "learning",
+            },
+          ],
+        },
+
+        {
+          id: "web",
+          title: "Web development",
+          code: "02 / WEB PRODUCTS",
+          items: [
+            {
+              name: "Domi",
+              description:
+                "A real-estate platform designed to make it easier to find and publish listings for homes, shops and land in Togo.",
+              stack: ["React", "Vite", "Django REST"],
+              status: "inProgress",
+              liveUrl: "https://domi-frontend-tau.vercel.app",
+              repo: "https://github.com/abdoulridwan2-commits/domi-frontend",
+              backend: "https://github.com/abdoulridwan2-commits/domi-backend",
+            },
+            {
+              name: "NEXORA",
+              description:
+                "A platform in development to support civil servants with retirement preparation and entrepreneurship projects.",
+              stack: ["React", "Vite"],
+              status: "inProgress",
+              liveUrl: "https://nexora-navy-rho.vercel.app/",
+              repo: "https://github.com/abdoulridwan2-commits/NEXORA",
+            },
+            {
+              name: "Gestion-Stock",
+              description:
+                "An application for managing products and stock movements for small businesses.",
+              stack: ["React", "Django REST"],
+              status: "inProgress",
+              repo: "https://github.com/abdoulridwan2-commits/gestion-stock",
+            },
+            {
+              name: "Rido",
+              description:
+                "An AgriTech project being developed collaboratively.",
+              stack: ["React", "Django"],
+              status: "inProgress",
+              repo: "https://github.com/abdoulridwan2-commits/rido",
+            },
+            {
+              name: "TogoSkills",
+              description:
+                "A collaborative platform project currently in development.",
+              stack: ["Web development"],
+              status: "inProgress",
+            },
+            {
+              name: "Digital vault",
+              description:
+                "A JavaScript application project for organizing and protecting digital information. Development is ongoing.",
+              stack: ["JavaScript"],
+              status: "inProgress",
+            },
+          ],
+        },
+      ],
     },
   },
 };
@@ -415,7 +675,7 @@ function App() {
             </div>
           </div>
 
-          {/* COLONNE DROITE : UNIVERS CARTOGRAPHIQUE */}
+          {/* Colonne droite : univers cartographique */}
           <div className="hero-visual">
             <div className="map-panel">
               <div className="map-top">
@@ -495,7 +755,7 @@ function App() {
           </div>
         </section>
 
-        {/* BANDEAU DES DOMAINES */}
+        {/* Bandeau des domaines */}
         <section className="discipline-strip">
           <span>{t.hero.discipline}</span>
 
@@ -634,7 +894,6 @@ function App() {
         ================================================= */}
 
         <section className="skills-section" id="competences">
-          {/* EN-TÊTE DE LA SECTION */}
           <div className="skills-heading">
             <div className="skills-index">
               <span className="index-line"></span>
@@ -652,22 +911,19 @@ function App() {
             <p className="skills-introduction">{t.skills.introduction}</p>
           </div>
 
-          {/* LISTE DES DOMAINES */}
+          {/* Liste des domaines */}
           <div className="skills-list">
             {t.skills.items.map((item) => (
               <article className="skill-item" key={item.number}>
-                {/* Numéro et code du domaine */}
                 <div className="skill-reference">
                   <span className="skill-number">{item.number}</span>
                   <span className="skill-code">{item.code}</span>
                 </div>
 
-                {/* Description du domaine */}
                 <div className="skill-main">
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
 
-                  {/* Technologies et notions associées */}
                   <div className="skill-tags">
                     {item.tags.map((tag) => (
                       <span key={tag}>{tag}</span>
@@ -675,7 +931,6 @@ function App() {
                   </div>
                 </div>
 
-                {/* Statut réel du domaine */}
                 <div className="skill-status">
                   <span className="skill-status-dot"></span>
                   <span>{item.status}</span>
@@ -684,10 +939,122 @@ function App() {
             ))}
           </div>
 
-          {/* SIGNATURE DE LA SECTION */}
           <div className="skills-footer">
             <span>{t.skills.footer}</span>
             <span>AR. — 03 / 05</span>
+          </div>
+        </section>
+
+        {/* =================================================
+            7. SECTION PROJETS — GEO × TECH
+        ================================================= */}
+
+        <section className="projects-section" id="projets">
+          <div className="projects-heading">
+            <div className="projects-index">
+              <span className="index-line"></span>
+              {t.projects.index}
+            </div>
+
+            <p className="projects-eyebrow">{t.projects.eyebrow}</p>
+
+            <h2>
+              {t.projects.title}
+              <br />
+              <span>{t.projects.titleAccent}</span>
+            </h2>
+
+            <p className="projects-introduction">{t.projects.introduction}</p>
+          </div>
+
+          {/* Les projets sont regroupés par domaine. */}
+          {t.projects.groups.map((group) => (
+            <div className="project-group" key={group.id}>
+              <div className="project-group-heading">
+                <h3>{group.title}</h3>
+                <span>{group.code}</span>
+              </div>
+
+              <div className="projects-grid">
+                {group.items.map((project, index) => (
+                  <article className="project-card" key={project.name}>
+                    <div className="project-card-top">
+                      <span className="project-number">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+
+                      <span
+                        className={`project-status status-${project.status}`}
+                      >
+                        <span className="project-status-dot"></span>
+
+                        {project.status === "completed"
+                          ? t.projects.completed
+                          : project.status === "learning"
+                            ? t.projects.learning
+                            : t.projects.inProgress}
+                      </span>
+                    </div>
+
+                    <h4>{project.name}</h4>
+
+                    <p className="project-description">{project.description}</p>
+
+                    <div className="project-stack">
+                      {project.stack.map((technology) => (
+                        <span key={technology}>{technology}</span>
+                      ))}
+                    </div>
+
+                    <div className="project-links">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          {t.projects.live} <span>↗</span>
+                        </a>
+                      )}
+
+                      {project.repo && (
+                        <a href={project.repo} target="_blank" rel="noreferrer">
+                          {t.projects.github} <span>↗</span>
+                        </a>
+                      )}
+
+                      {project.backend && (
+                        <a
+                          href={project.backend}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Backend <span>↗</span>
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          {/* Lien vers le profil GitHub complet */}
+          <div className="projects-github">
+            <span>GITHUB / ABDOULRIDWAN2-COMMITS</span>
+
+            <a
+              href="https://github.com/abdoulridwan2-commits"
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t.projects.profile} <span>↗</span>
+            </a>
+          </div>
+
+          <div className="projects-footer">
+            <span>{t.projects.footer}</span>
+            <span>AR. — 04 / 05</span>
           </div>
         </section>
       </main>

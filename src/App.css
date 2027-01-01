@@ -4,22 +4,17 @@
 
 :root {
   color-scheme: light;
-
   --bg: #f8f8f5;
   --surface: #ffffff;
   --surface-secondary: #f0f1ed;
-
   --text: #4c5661;
   --heading: #202d38;
   --muted: #89929a;
-
   --primary: #426d88;
   --primary-hover: #31566f;
-
   --border: #e2e5e2;
   --map-line: rgba(65, 105, 128, 0.25);
   --map-grid: rgba(65, 105, 128, 0.1);
-
   --shadow: 0 15px 45px rgba(35, 55, 70, 0.08);
 }
 
@@ -29,22 +24,17 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-
   --bg: #141b20;
   --surface: #1d2930;
   --surface-secondary: #25333c;
-
   --text: #c4cdd1;
   --heading: #edf2f3;
   --muted: #91a0a7;
-
   --primary: #83aec5;
   --primary-hover: #a3c8dc;
-
   --border: #34434a;
   --map-line: rgba(151, 193, 210, 0.3);
   --map-grid: rgba(151, 193, 210, 0.1);
-
   --shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
 }
 
@@ -65,12 +55,9 @@ html {
 body {
   min-width: 320px;
   min-height: 100vh;
-
   font-family: "Segoe UI", Arial, sans-serif;
-
   background: var(--bg);
   color: var(--text);
-
   transition:
     background 0.3s ease,
     color 0.3s ease;
@@ -105,18 +92,14 @@ a {
 .navbar {
   position: relative;
   z-index: 20;
-
   width: 100%;
   max-width: 1440px;
   height: 88px;
-
   margin: auto;
   padding: 0 7%;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   border-bottom: 1px solid var(--border);
 }
 
@@ -124,9 +107,7 @@ a {
   display: flex;
   align-items: center;
   gap: 2px;
-
   color: var(--heading);
-
   font-size: 28px;
   font-weight: 800;
   letter-spacing: -2px;
@@ -139,15 +120,11 @@ a {
 
 .logo small {
   margin-left: 8px;
-
   color: var(--muted);
-
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 2px;
 }
-
-/* Liens du menu */
 
 .nav-links {
   display: flex;
@@ -157,19 +134,15 @@ a {
 
 .nav-links a {
   position: relative;
-
   color: var(--muted);
   font-size: 13px;
   text-decoration: none;
-
   transition: color 0.2s ease;
 }
 
 .nav-links a:hover {
   color: var(--primary);
 }
-
-/* Actions de navigation */
 
 .nav-actions {
   display: flex;
@@ -180,13 +153,10 @@ a {
 .language-select {
   height: 39px;
   padding: 0 9px;
-
   color: var(--heading);
   background: var(--surface);
-
   border: 1px solid var(--border);
   border-radius: 5px;
-
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -200,20 +170,15 @@ a {
 .theme-toggle {
   width: 39px;
   height: 39px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   color: var(--heading);
   background: var(--surface);
-
   border: 1px solid var(--border);
   border-radius: 50%;
-
   font-size: 19px;
   cursor: pointer;
-
   transition: transform 0.2s ease;
 }
 
@@ -223,16 +188,12 @@ a {
 
 .nav-contact {
   padding: 12px 16px;
-
   color: white;
   background: var(--primary);
-
   border-radius: 4px;
-
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
-
   transition: background 0.2s ease;
 }
 
@@ -246,11 +207,9 @@ a {
 
 .menu-toggle {
   display: none;
-
   color: var(--heading);
   background: transparent;
   border: none;
-
   font-size: 24px;
   cursor: pointer;
 }
@@ -263,10 +222,8 @@ a {
   width: 100%;
   max-width: 1440px;
   min-height: 690px;
-
   margin: auto;
   padding: 85px 7% 75px;
-
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
   align-items: center;
@@ -285,9 +242,7 @@ a {
   display: flex;
   align-items: center;
   gap: 12px;
-
   margin-bottom: 40px;
-
   color: var(--muted);
   font-size: 10px;
   font-weight: 700;
@@ -304,9 +259,7 @@ a {
   display: flex;
   align-items: center;
   gap: 9px;
-
   margin-bottom: 18px;
-
   color: var(--primary);
   font-size: 10px;
   font-weight: 700;
@@ -321,17 +274,14 @@ a {
   color: var(--muted);
   font-size: clamp(21px, 2.4vw, 30px);
   font-weight: 400;
-
   margin-bottom: 8px;
 }
 
 .hero-content h1 {
   color: var(--heading);
-
   font-size: clamp(55px, 6.3vw, 88px);
   line-height: 0.99;
   letter-spacing: -5px;
-
   margin-bottom: 30px;
 }
 
@@ -339,12 +289,9 @@ a {
   color: var(--primary);
 }
 
-/* Présentation du parcours */
-
 .hero-profession {
   padding-left: 16px;
   margin-bottom: 22px;
-
   border-left: 2px solid var(--primary);
 }
 
@@ -357,11 +304,9 @@ a {
 
 .hero-description {
   max-width: 490px;
-
   color: var(--muted);
   font-size: 14px;
   line-height: 1.9;
-
   margin-bottom: 30px;
 }
 
@@ -379,16 +324,13 @@ a {
 .secondary-button {
   min-height: 47px;
   padding: 0 18px;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
-
   transition: all 0.2s ease;
 }
 
@@ -418,9 +360,7 @@ a {
   display: flex;
   align-items: center;
   gap: 12px;
-
   margin-top: 48px;
-
   color: var(--muted);
   font-size: 9px;
   font-weight: 700;
@@ -447,21 +387,15 @@ a {
 .map-panel {
   position: relative;
   padding: 20px;
-
   background: var(--surface);
   border: 1px solid var(--border);
-
   box-shadow: var(--shadow);
 }
-
-/* En-tête de la carte */
 
 .map-top {
   display: flex;
   justify-content: space-between;
-
   margin-bottom: 16px;
-
   color: var(--muted);
   font-size: 9px;
   font-weight: 700;
@@ -479,43 +413,31 @@ a {
 .topographic-map {
   position: relative;
   isolation: isolate;
-
   width: 100%;
   height: 370px;
-
   overflow: hidden;
-
   background-color: var(--surface-secondary);
   border: 1px solid var(--border);
 }
-
-/* Grille de coordonnées */
 
 .map-grid {
   position: absolute;
   inset: 0;
   z-index: -1;
-
   background-image:
     linear-gradient(var(--map-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--map-grid) 1px, transparent 1px);
-
   background-size: 42px 42px;
 }
-
-/* Illustration topographique */
 
 .contour-lines {
   position: absolute;
   inset: 0;
-
   width: 100%;
   height: 100%;
-
   fill: none;
   stroke: var(--map-line);
   stroke-width: 1.3;
-
   z-index: -1;
 }
 
@@ -523,11 +445,8 @@ a {
   stroke-dasharray: 5 4;
 }
 
-/* Coordonnées dans la carte */
-
 .map-coordinate {
   position: absolute;
-
   color: var(--muted);
   font-family: monospace;
   font-size: 10px;
@@ -544,37 +463,29 @@ a {
   bottom: 18px;
 }
 
-/* Marqueur géographique */
-
 .map-marker {
   position: absolute;
   top: 48%;
   left: 50%;
-
   width: 48px;
   height: 48px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   transform: translate(-50%, -50%);
 }
 
 .marker-pulse {
   position: absolute;
   inset: 0;
-
   border: 1px solid var(--primary);
   border-radius: 50%;
-
   animation: pulse 2.5s infinite;
 }
 
 .marker-center {
   width: 12px;
   height: 12px;
-
   background: var(--primary);
   border: 3px solid var(--surface);
   border-radius: 50%;
@@ -586,26 +497,20 @@ a {
     transform: scale(0.5);
     opacity: 0.9;
   }
-
   100% {
     transform: scale(1.8);
     opacity: 0;
   }
 }
 
-/* Nom du lieu */
-
 .map-place {
   position: absolute;
   top: calc(48% + 37px);
   left: 50%;
-
   display: flex;
   align-items: center;
   gap: 7px;
-
   transform: translateX(-50%);
-
   color: var(--heading);
   font-size: 11px;
   font-weight: 800;
@@ -615,7 +520,6 @@ a {
 .place-dot {
   width: 6px;
   height: 6px;
-
   background: var(--primary);
   border-radius: 50%;
 }
@@ -624,62 +528,22 @@ a {
   position: absolute;
   top: 20px;
   left: 50%;
-
   width: max-content;
-
+  transform: translateX(-50%);
   color: var(--muted);
   font-size: 8px;
   font-weight: 500;
   letter-spacing: 1px;
-
-  transform: translateX(-50%);
 }
 
-/* Boussole */
-
-.compass {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-
+.map-bottom {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-
-  color: var(--primary);
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.compass-arrow {
-  font-size: 20px;
-}
-
-/* Échelle cartographique */
-
-.map-scale {
-  position: absolute;
-  bottom: 20px;
-  left: 20px;
-
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.map-scale span {
-  width: 45px;
-  height: 4px;
-
-  border-left: 1px solid var(--muted);
-  border-right: 1px solid var(--muted);
-  border-top: 1px solid var(--muted);
-}
-
-.map-scale small {
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 15px;
   color: var(--muted);
-  font-size: 8px;
+  font-family: monospace;
+  font-size: 9px;
 }
 
 /* =====================================================
@@ -687,371 +551,69 @@ a {
 ===================================================== */
 
 .map-information {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-
-  padding-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 15px;
 }
 
-.map-information > div:not(.map-status) {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.map-information-item {
+  padding: 12px;
+  background: var(--surface-secondary);
 }
 
-.info-label {
+.map-information-item small {
+  display: block;
   color: var(--muted);
   font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
+  letter-spacing: 1px;
 }
 
-.map-information strong {
+.map-information-item strong {
+  display: block;
+  margin-top: 6px;
   color: var(--heading);
-  font-family: monospace;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.map-status {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-
-  color: var(--muted);
-  font-size: 8px;
-  letter-spacing: 0.8px;
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-
-  background: #6b9b7d;
-  border-radius: 50%;
+  font-size: 12px;
 }
 
 /* =====================================================
-   12. SIGNATURE DU PANNEAU
-===================================================== */
-
-.visual-caption {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-
-  margin-top: 18px;
-
-  color: var(--heading);
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.5;
-}
-
-.visual-caption span {
-  margin-bottom: 8px;
-
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 2px;
-}
-
-.visual-caption strong:last-child {
-  color: var(--primary);
-}
-
-/* =====================================================
-   13. BANDEAU DES DOMAINES
+   12. BANDEAU DES DISCIPLINES
 ===================================================== */
 
 .discipline-strip {
-  width: 100%;
-  max-width: 1440px;
-
-  margin: auto;
-  padding: 23px 7%;
-
+  padding: 24px 8%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-
+  background: var(--surface-secondary);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
 
-.discipline-strip > span {
+.discipline-strip span {
   color: var(--muted);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.5px;
 }
 
-.discipline-strip > div {
+.discipline-strip strong {
   color: var(--heading);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.discipline-strip > div span {
-  margin-right: 8px;
-  color: var(--primary);
-  font-family: monospace;
-}
-
-.discipline-strip > a {
-  color: var(--primary);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 /* =====================================================
-   14. TABLETTES
-===================================================== */
-
-@media (max-width: 1050px) {
-  .navbar {
-    padding: 0 4%;
-  }
-
-  .nav-links {
-    gap: 17px;
-  }
-
-  .hero-section {
-    padding-right: 4%;
-    padding-left: 4%;
-    gap: 4%;
-  }
-
-  .hero-content h1 {
-    font-size: 60px;
-  }
-
-  .discipline-strip {
-    padding-right: 4%;
-    padding-left: 4%;
-  }
-}
-
-/* =====================================================
-   15. ÉCRANS MOYENS ET MENU MOBILE
-===================================================== */
-
-@media (max-width: 850px) {
-  .navbar {
-    height: 76px;
-    padding: 0 25px;
-  }
-
-  .nav-links {
-    display: none;
-
-    position: absolute;
-    top: 76px;
-    left: 0;
-
-    width: 100%;
-    padding: 25px;
-
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 23px;
-
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-links.active {
-    display: flex;
-  }
-
-  .nav-actions {
-    margin-left: auto;
-    margin-right: 15px;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .hero-section {
-    grid-template-columns: 1fr;
-    gap: 65px;
-
-    padding: 70px 7%;
-  }
-
-  .hero-content {
-    max-width: 650px;
-  }
-
-  .hero-visual {
-    max-width: 650px;
-    margin: auto;
-  }
-
-  .discipline-strip {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-}
-
-/* =====================================================
-   16. TÉLÉPHONES
-===================================================== */
-
-@media (max-width: 520px) {
-  .navbar {
-    padding: 0 16px;
-  }
-
-  .logo {
-    font-size: 24px;
-  }
-
-  .logo small {
-    font-size: 8px;
-  }
-
-  .nav-actions {
-    gap: 7px;
-    margin-right: 10px;
-  }
-
-  .nav-contact {
-    display: none;
-  }
-
-  .hero-section {
-    padding: 55px 20px;
-    gap: 45px;
-  }
-
-  .hero-index {
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
-
-  .hero-content h1 {
-    font-size: clamp(47px, 12vw, 62px);
-    letter-spacing: -3px;
-  }
-
-  .hero-greeting {
-    font-size: 21px;
-  }
-
-  .hero-profession p {
-    font-size: 14px;
-  }
-
-  .hero-description {
-    font-size: 13px;
-  }
-
-  .hero-buttons {
-    flex-direction: column;
-  }
-
-  .primary-button,
-  .secondary-button {
-    width: 100%;
-  }
-
-  .hero-signature {
-    font-size: 7px;
-    letter-spacing: 1px;
-  }
-
-  .map-panel {
-    padding: 12px;
-  }
-
-  .topographic-map {
-    height: 300px;
-  }
-
-  .map-information {
-    justify-content: flex-start;
-  }
-
-  .map-status {
-    width: 100%;
-  }
-
-  .visual-caption {
-    font-size: 15px;
-  }
-
-  .discipline-strip {
-    padding: 22px 15px;
-    gap: 18px;
-  }
-
-  .discipline-strip > span,
-  .discipline-strip > a {
-    width: 100%;
-    text-align: center;
-  }
-}
-
-/* =====================================================
-   17. PETITS TÉLÉPHONES
-===================================================== */
-
-@media (max-width: 360px) {
-  .theme-toggle {
-    width: 34px;
-    height: 34px;
-  }
-
-  .language-select {
-    height: 34px;
-  }
-
-  .hero-content h1 {
-    font-size: 44px;
-  }
-
-  .topographic-map {
-    height: 260px;
-  }
-}
-
-/* =====================================================
-   18. ACCESSIBILITÉ : RÉDUCTION DES ANIMATIONS
-===================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* =====================================================
-   10. SECTION À PROPOS — CARNET D'EXPLORATION
+   13. SECTION À PROPOS
 ===================================================== */
 
 .about-section {
   padding: 110px 8%;
   background: var(--bg);
-  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
-/* Petit numéro de section */
 .about-index {
   display: flex;
   align-items: center;
@@ -1062,20 +624,18 @@ a {
   letter-spacing: 2px;
 }
 
-.about-eyebrow {
-  margin-top: 42px;
-  color: var(--primary);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 3px;
+.about-content {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 8%;
+  margin-top: 60px;
 }
 
 .about-heading h2 {
-  margin-top: 16px;
-  color: var(--text);
-  font-size: clamp(38px, 6vw, 76px);
-  font-weight: 600;
-  line-height: 1.08;
+  color: var(--heading);
+  font-size: clamp(38px, 5.5vw, 68px);
+  line-height: 1.1;
   letter-spacing: -3px;
 }
 
@@ -1083,203 +643,63 @@ a {
   color: var(--primary);
 }
 
-/* Présentation et carnet */
-.about-content {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 90px;
-  align-items: center;
-  margin-top: 65px;
-}
-
-.about-description {
-  max-width: 650px;
-}
-
 .about-intro {
-  color: var(--text);
-  font-size: clamp(20px, 2.5vw, 29px);
+  margin-top: 30px;
+  color: var(--heading);
+  font-size: 24px;
   line-height: 1.5;
   font-weight: 500;
 }
 
 .about-text {
-  margin-top: 25px;
+  margin-top: 20px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.9;
 }
 
-.about-note {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  margin-top: 32px;
-  padding: 18px 20px;
-  border-left: 2px solid var(--primary);
-  background: var(--surface);
-}
-
-.note-symbol {
-  color: var(--primary);
-  font-size: 20px;
-}
-
-.about-note p {
-  color: var(--text);
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-/* Carnet graphique */
 .about-notebook {
   position: relative;
-  min-height: 310px;
-  padding: 25px;
-  overflow: hidden;
+  min-height: 340px;
+  padding: 30px;
+  background: var(--surface);
   border: 1px solid var(--border);
-  background-color: var(--surface);
-  background-image:
-    linear-gradient(var(--grid-color) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
-  background-size: 24px 24px;
+  box-shadow: var(--shadow);
 }
 
-.notebook-top,
-.notebook-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
-
-.notebook-symbol {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 130px;
-}
-
-.notebook-circle {
-  width: 95px;
-  height: 95px;
-  border: 1px solid var(--primary);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 15px var(--grid-color),
-    0 0 0 30px var(--grid-color);
-}
-
-.notebook-cross {
-  position: absolute;
-  color: var(--primary);
-  font-size: 35px;
-  font-weight: 300;
-}
-
-.notebook-details {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  padding: 18px 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.notebook-details div {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.notebook-details span {
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 1px;
-}
-
-.notebook-details strong {
-  color: var(--text);
-  font-size: 13px;
-}
-
-.notebook-bottom {
-  margin-top: 18px;
-}
-
-/* Les trois axes */
-.about-dimensions {
-  margin-top: 110px;
-}
-
-.dimensions-heading {
+.notebook-header {
   display: flex;
   justify-content: space-between;
   padding-bottom: 18px;
   border-bottom: 1px solid var(--border);
   color: var(--muted);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 2px;
-}
-
-.dimension-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 25px;
-}
-
-.dimension-card {
-  display: flex;
-  flex-direction: column;
-  min-height: 250px;
-  padding: 25px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  transition:
-    transform 0.3s ease,
-    border-color 0.3s ease;
-}
-
-.dimension-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--primary);
-}
-
-.dimension-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 10px;
   letter-spacing: 1.5px;
 }
 
-.dimension-symbol {
-  color: var(--primary);
-  font-size: 27px;
+.notebook-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 30px;
 }
 
-.dimension-card h3 {
-  margin-top: 38px;
-  color: var(--text);
-  font-size: 22px;
-  font-weight: 600;
-}
-
-.dimension-card p {
-  margin-top: 13px;
+.notebook-detail small {
   color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 9px;
+  letter-spacing: 1px;
 }
 
-.dimension-line {
+.notebook-detail strong {
+  display: block;
+  margin-top: 9px;
+  color: var(--heading);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.notebook-line {
   width: 35px;
   height: 2px;
   margin-top: auto;
@@ -1287,7 +707,6 @@ a {
   border-bottom: 2px solid var(--primary);
 }
 
-/* Signature finale */
 .about-footer {
   display: flex;
   justify-content: space-between;
@@ -1301,9 +720,497 @@ a {
   letter-spacing: 1.5px;
 }
 
-/* Adaptation aux tablettes */
+/* =====================================================
+   14. DIMENSIONS / DOMAINES D'INTÉRÊT
+===================================================== */
+
+.about-dimensions {
+  margin-top: 100px;
+}
+
+.dimensions-heading {
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.dimension-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.dimension-card {
+  min-height: 190px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.dimension-card span {
+  color: var(--primary);
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.dimension-card h3 {
+  margin-top: 28px;
+  color: var(--heading);
+  font-size: 19px;
+}
+
+.dimension-card p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* =====================================================
+   15. SECTION EXPERTISES
+===================================================== */
+
+.skills-section {
+  padding: 110px 8%;
+  background: var(--surface-secondary);
+  border-top: 1px solid var(--border);
+}
+
+.skills-index {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.skills-eyebrow {
+  margin-top: 42px;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.skills-heading h2 {
+  margin-top: 16px;
+  color: var(--text);
+  font-size: clamp(38px, 6vw, 76px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -3px;
+}
+
+.skills-heading h2 span {
+  color: var(--primary);
+}
+
+.skills-introduction {
+  max-width: 620px;
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.skills-list {
+  margin-top: 65px;
+  border-top: 1px solid var(--border);
+}
+
+.skill-item {
+  display: grid;
+  grid-template-columns: 0.55fr 2fr 0.9fr;
+  align-items: start;
+  gap: 35px;
+  padding: 35px 0;
+  border-bottom: 1px solid var(--border);
+  transition:
+    padding 0.3s ease,
+    background 0.3s ease;
+}
+
+.skill-item:hover {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.skill-reference {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skill-number {
+  color: var(--primary);
+  font-family: monospace;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.skill-code {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.skill-main h3 {
+  color: var(--heading);
+  font-size: clamp(19px, 2.2vw, 27px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.skill-main p {
+  max-width: 620px;
+  margin-top: 13px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.skill-tags span {
+  padding: 7px 10px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.skill-status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  padding-top: 8px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.6;
+}
+
+.skill-status-dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--primary);
+  border-radius: 50%;
+}
+
+.skills-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* =====================================================
+   16. SECTION PROJETS — GEO × TECH
+===================================================== */
+
+.projects-section {
+  padding: 110px 8%;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.projects-index {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.projects-eyebrow {
+  margin-top: 42px;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.projects-heading h2 {
+  margin-top: 16px;
+  color: var(--text);
+  font-size: clamp(38px, 6vw, 76px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -3px;
+}
+
+.projects-heading h2 span {
+  color: var(--primary);
+}
+
+.projects-introduction {
+  max-width: 620px;
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* Groupes de projets */
+
+.project-group {
+  margin-top: 75px;
+}
+
+.project-group-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.project-group-heading h3 {
+  color: var(--heading);
+  font-size: clamp(20px, 2.5vw, 27px);
+  font-weight: 600;
+}
+
+.project-group-heading > span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* Grille des cartes */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.project-card {
+  min-width: 0;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  padding: 23px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+}
+
+.project-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.project-number {
+  color: var(--primary);
+  font-family: monospace;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.project-status-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.status-completed .project-status-dot {
+  background: #6b9b7d;
+}
+
+.status-inProgress .project-status-dot {
+  background: #c49a52;
+}
+
+.status-learning .project-status-dot {
+  background: #8c91a8;
+}
+
+.project-card h4 {
+  margin-top: 25px;
+  color: var(--heading);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.project-description {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Technologies utilisées */
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 18px;
+}
+
+.project-stack span {
+  padding: 6px 8px;
+  color: var(--text);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 9px;
+}
+
+/* Liens des projets */
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.project-links a {
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.project-links a:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+.project-links a span,
+.projects-github a span {
+  margin-left: 4px;
+}
+
+/* Lien vers GitHub */
+
+.projects-github {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 65px;
+  padding: 25px;
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+}
+
+.projects-github > span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.projects-github a {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.projects-github a:hover {
+  text-decoration: underline;
+}
+
+.projects-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* =====================================================
+   17. RESPONSIVE — TABLETTES
+===================================================== */
+
+@media (max-width: 1050px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 850px) {
-  .about-section {
+  .hero-section {
+    grid-template-columns: 1fr;
+    gap: 55px;
+    padding: 70px 6%;
+  }
+
+  .hero-content {
+    max-width: 700px;
+  }
+
+  .hero-visual {
+    margin: auto;
+  }
+
+  .about-section,
+  .skills-section,
+  .projects-section {
     padding: 85px 6%;
   }
 
@@ -1328,15 +1235,120 @@ a {
   .dimension-card {
     min-height: 210px;
   }
+
+  .skill-item {
+    grid-template-columns: 0.4fr 1.6fr;
+    gap: 25px;
+  }
+
+  .skill-status {
+    grid-column: 2;
+    padding-top: 0;
+  }
 }
 
-/* Adaptation aux téléphones */
+/* =====================================================
+   18. RESPONSIVE — TÉLÉPHONES
+===================================================== */
+
 @media (max-width: 520px) {
-  .about-section {
+  .navbar {
+    height: 72px;
+    padding: 0 5%;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .logo small {
+    font-size: 7px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 5%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-actions {
+    gap: 7px;
+  }
+
+  .nav-contact {
+    display: none;
+  }
+
+  .hero-section {
+    min-height: auto;
+    padding: 65px 5%;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(48px, 13vw, 65px);
+    letter-spacing: -3px;
+  }
+
+  .hero-index {
+    margin-bottom: 30px;
+  }
+
+  .hero-profession p {
+    font-size: 14px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .topographic-map {
+    height: 280px;
+  }
+
+  .map-panel {
+    padding: 12px;
+  }
+
+  .map-information {
+    grid-template-columns: 1fr;
+  }
+
+  .discipline-strip {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 25px 5%;
+  }
+
+  .about-section,
+  .skills-section,
+  .projects-section {
     padding: 70px 5%;
   }
 
-  .about-heading h2 {
+  .about-heading h2,
+  .skills-heading h2,
+  .projects-heading h2 {
     letter-spacing: -1.5px;
   }
 
@@ -1361,7 +1373,9 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .about-footer {
+  .about-footer,
+  .skills-footer,
+  .projects-footer {
     flex-direction: column;
     line-height: 1.8;
   }
@@ -1369,220 +1383,9 @@ a {
   .dimensions-heading {
     font-size: 9px;
   }
-}
 
-/* =====================================================
-   19. SECTION EXPERTISES — GEO × TECH
-===================================================== */
-
-.skills-section {
-  padding: 110px 8%;
-  background: var(--surface-secondary);
-  border-top: 1px solid var(--border);
-}
-
-/* En-tête */
-.skills-index {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  color: var(--primary);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-.skills-eyebrow {
-  margin-top: 42px;
-
-  color: var(--primary);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 3px;
-}
-
-.skills-heading h2 {
-  margin-top: 16px;
-
-  color: var(--text);
-  font-size: clamp(38px, 6vw, 76px);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -3px;
-}
-
-.skills-heading h2 span {
-  color: var(--primary);
-}
-
-.skills-introduction {
-  max-width: 620px;
-  margin-top: 25px;
-
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.9;
-}
-
-/* Liste des expertises */
-.skills-list {
-  margin-top: 65px;
-  border-top: 1px solid var(--border);
-}
-
-.skill-item {
-  display: grid;
-  grid-template-columns: 0.55fr 2fr 0.9fr;
-  align-items: start;
-  gap: 35px;
-
-  padding: 35px 0;
-
-  border-bottom: 1px solid var(--border);
-
-  transition:
-    padding 0.3s ease,
-    background 0.3s ease;
-}
-
-.skill-item:hover {
-  padding-left: 12px;
-  padding-right: 12px;
-}
-
-/* Référence du domaine */
-.skill-reference {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.skill-number {
-  color: var(--primary);
-  font-family: monospace;
-  font-size: 30px;
-  font-weight: 600;
-}
-
-.skill-code {
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.3px;
-}
-
-/* Description */
-.skill-main h3 {
-  color: var(--heading);
-  font-size: clamp(19px, 2.2vw, 27px);
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.skill-main p {
-  max-width: 620px;
-  margin-top: 13px;
-
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-/* Étiquettes des compétences */
-.skill-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-
-  margin-top: 20px;
-}
-
-.skill-tags span {
-  padding: 7px 10px;
-
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-
-  font-size: 10px;
-  line-height: 1.4;
-}
-
-/* Statut du domaine */
-.skill-status {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 9px;
-
-  padding-top: 8px;
-
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  line-height: 1.6;
-}
-
-.skill-status-dot {
-  flex-shrink: 0;
-
-  width: 7px;
-  height: 7px;
-
-  background: var(--primary);
-  border-radius: 50%;
-}
-
-/* Signature */
-.skills-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-
-  margin-top: 50px;
-  padding-top: 20px;
-
-  border-top: 1px solid var(--border);
-
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
-
-/* =====================================================
-   20. RESPONSIVE — EXPERTISES
-===================================================== */
-
-@media (max-width: 850px) {
-  .skills-section {
-    padding: 85px 6%;
-  }
-
-  .skill-item {
-    grid-template-columns: 0.4fr 1.6fr;
-    gap: 25px;
-  }
-
-  .skill-status {
-    grid-column: 2;
-    padding-top: 0;
-  }
-}
-
-@media (max-width: 520px) {
-  .skills-section {
-    padding: 70px 5%;
-  }
-
-  .skills-heading h2 {
-    letter-spacing: -1.5px;
-  }
-
-  .skills-introduction {
+  .skills-introduction,
+  .projects-introduction {
     font-size: 14px;
   }
 
@@ -1618,8 +1421,35 @@ a {
     grid-column: 1;
   }
 
-  .skills-footer {
+  .project-group {
+    margin-top: 55px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .project-card {
+    min-height: 270px;
+    padding: 20px;
+  }
+
+  .project-group-heading {
+    align-items: flex-start;
     flex-direction: column;
-    line-height: 1.8;
+    gap: 9px;
+  }
+
+  .projects-github {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 45px;
+    padding: 20px;
+  }
+
+  .projects-github a {
+    font-size: 12px;
+    line-height: 1.7;
   }
 }
