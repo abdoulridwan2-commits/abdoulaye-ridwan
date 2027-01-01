@@ -6,6 +6,10 @@ Bienvenue sur le dépôt de mon portfolio personnel.
 
 Je suis étudiant en **Licence 3 de Géographie à l’Université de Kara (Togo)** et développeur **Full Stack autodidacte**. Je m'intéresse aux liens entre les territoires, les données et les technologies afin de concevoir des solutions numériques utiles.
 
+## 📸 Aperçu du portfolio
+
+![Aperçu de mon portfolio](./public/portfolio-home.png)
+
 ## 👨‍💻 À propos
 
 Mon parcours associe deux domaines complémentaires :
