@@ -30,7 +30,6 @@ const translations = {
       geography: "GÉOGRAPHIE",
       technology: "TECHNOLOGIE",
       data: "DATA & IA",
-      coordinates: "COORDONNÉES INDICATIVES",
       latitude: "LATITUDE",
       longitude: "LONGITUDE",
       mapLabel: "EXPLORATION GÉOSPATIALE",
@@ -46,9 +45,9 @@ const translations = {
       title: "Entre territoires",
       titleAccent: "et technologies.",
       paragraph:
-        "Je suis étudiant en géographie à l’Université de Kara et développeur Full Stack autodidacte au Togo. Je m’intéresse aussi au Product Engineering, à l’analyse de données et à l’intelligence artificielle.",
+        "Étudiant en Licence 3 de Géographie à l’Université de Kara, je suis passionné par les technologies et animé par l’envie de créer des solutions numériques utiles, capables de répondre à des besoins concrets.",
       paragraphTwo:
-        "Mon parcours se construit autour de deux univers complémentaires : comprendre les territoires et apprendre à concevoir des solutions numériques. Je m'intéresse particulièrement à la manière dont les données et les technologies peuvent aider à mieux observer, analyser et valoriser notre environnement.",
+        "Mon aventure dans le numérique commence en 2025. Initié au HTML et au CSS avec mon frère, j'ai poursuivi mon apprentissage en autodidacte avant de découvrir les bases de Python. Depuis, je développe progressivement mes compétences en frontend, backend, data et intelligence artificielle.",
       note: "Un parcours en évolution, guidé par la curiosité et l'apprentissage continu.",
       locationLabel: "BASE D'EXPLORATION",
       location: "Kara, Togo",
@@ -67,7 +66,6 @@ const translations = {
       footer: "OBSERVER · APPRENDRE · CONSTRUIRE",
     },
 
-    // Domaines étudiés et pratiqués progressivement.
     skills: {
       index: "03 / EXPERTISES",
       eyebrow: "MES DOMAINES DE TRAVAIL",
@@ -75,18 +73,13 @@ const translations = {
       titleAccent: "en construction.",
       introduction:
         "Un profil à la croisée de la géographie et de la technologie. Voici les domaines que j'étudie, que je pratique et que je développe progressivement.",
-      practice: "EN PRATIQUE",
-      learning: "EN APPRENTISSAGE",
-      academic: "FORMATION UNIVERSITAIRE",
-      developing: "EN DÉVELOPPEMENT",
-
       items: [
         {
           number: "01",
           code: "GEO / SPATIAL",
           title: "Géographie & analyse spatiale",
           description:
-            "Étudier les territoires, comprendre les dynamiques spatiales et explorer les données géographiques pour mieux analyser l'espace.",
+            "Étudier les territoires, comprendre les dynamiques spatiales et explorer les données géographiques.",
           status: "FORMATION UNIVERSITAIRE",
           tags: ["Géographie", "Territoires", "Analyse spatiale"],
         },
@@ -95,7 +88,7 @@ const translations = {
           code: "MAP / CARTO",
           title: "Cartographie",
           description:
-            "Développer mes compétences en représentation cartographique, lecture de cartes et visualisation des phénomènes géographiques.",
+            "Développer mes compétences en représentation cartographique, lecture de cartes et visualisation géographique.",
           status: "EN APPRENTISSAGE",
           tags: ["Cartographie", "Cartes thématiques", "SIG"],
         },
@@ -104,7 +97,7 @@ const translations = {
           code: "WEB / FULL STACK",
           title: "Développement Full Stack",
           description:
-            "Concevoir des interfaces web et construire progressivement des applications avec des technologies frontend et backend.",
+            "Concevoir des interfaces web et construire progressivement des applications frontend et backend.",
           status: "EN PRATIQUE",
           tags: ["HTML / CSS", "JavaScript / React", "Python / Django"],
         },
@@ -122,16 +115,14 @@ const translations = {
           code: "DATA / AI",
           title: "Data & Intelligence artificielle",
           description:
-            "Explorer l'analyse de données, leur visualisation et les possibilités de l'intelligence artificielle dans les solutions numériques.",
+            "Explorer l'analyse de données, leur visualisation et les possibilités de l'intelligence artificielle.",
           status: "EN APPRENTISSAGE",
           tags: ["Python", "Analyse de données", "IA"],
         },
       ],
-
       footer: "APPRENDRE · EXPÉRIMENTER · PROGRESSER",
     },
 
-    // Projets présentés dans le portfolio.
     projects: {
       index: "04 / PROJETS",
       eyebrow: "SÉLECTION DE RÉALISATIONS",
@@ -195,13 +186,12 @@ const translations = {
             {
               name: "Premiers travaux de cartographie",
               description:
-                "Première prise en main de QGIS : récupération de données OpenStreetMap et représentation de points pour cinq villes du Togo. L'apprentissage se poursuit.",
+                "Première prise en main de QGIS : récupération de données OpenStreetMap et représentation de points pour cinq villes du Togo.",
               stack: ["QGIS", "OpenStreetMap", "SIG"],
               status: "learning",
             },
           ],
         },
-
         {
           id: "web",
           title: "Développement web",
@@ -252,13 +242,31 @@ const translations = {
             {
               name: "Coffre-fort numérique",
               description:
-                "Projet d'application JavaScript pour organiser et protéger des informations numériques. Développement en cours.",
+                "Projet d'application JavaScript pour organiser et protéger des informations numériques.",
               stack: ["JavaScript"],
               status: "inProgress",
             },
           ],
         },
       ],
+    },
+
+    contact: {
+      index: "05 / CONTACT",
+      eyebrow: "ENTRONS EN CONTACT",
+      title: "Une idée,",
+      titleAccent: "un projet ?",
+      description:
+        "Tu as une idée, une proposition de collaboration ou simplement envie d'échanger autour de la géographie et des technologies ? Je serai ravi d'en discuter.",
+      emailLabel: "ÉCRIS-MOI",
+      emailButton: "M'envoyer un e-mail",
+      githubLabel: "RETROUVE-MOI SUR",
+      githubButton: "Visiter mon GitHub",
+      availability: "OUVERT AUX ÉCHANGES ET COLLABORATIONS",
+      footerText: "Construire des solutions utiles, apprendre et progresser.",
+      copyright: "Tous droits réservés.",
+      location: "KARA, TOGO",
+      backToTop: "RETOUR EN HAUT",
     },
   },
 
@@ -286,7 +294,6 @@ const translations = {
       geography: "GEOGRAPHY",
       technology: "TECHNOLOGY",
       data: "DATA & AI",
-      coordinates: "INDICATIVE COORDINATES",
       latitude: "LATITUDE",
       longitude: "LONGITUDE",
       mapLabel: "GEOSPATIAL EXPLORATION",
@@ -302,9 +309,9 @@ const translations = {
       title: "Between territories",
       titleAccent: "and technology.",
       paragraph:
-        "I am a Geography student at the University of Kara and a self-taught Full Stack developer in Togo.",
+        "I am a third-year Geography student at the University of Kara, passionate about technology and motivated to create useful digital solutions that address real needs.",
       paragraphTwo:
-        "My journey is built around two complementary fields: understanding territories and learning to design digital solutions. I am particularly interested in how data and technology can help us observe, analyze and make better use of our environment.",
+        "My digital journey began in 2025. After learning HTML and CSS with my brother, I continued learning independently and discovered the basics of Python. Since then, I have progressively developed my skills in frontend, backend, data and artificial intelligence.",
       note: "An evolving journey guided by curiosity and continuous learning.",
       locationLabel: "BASE OF EXPLORATION",
       location: "Kara, Togo",
@@ -323,7 +330,6 @@ const translations = {
       footer: "OBSERVE · LEARN · BUILD",
     },
 
-    // Expertise areas presented in English.
     skills: {
       index: "03 / EXPERTISE",
       eyebrow: "MY AREAS OF WORK",
@@ -331,18 +337,13 @@ const translations = {
       titleAccent: "in progress.",
       introduction:
         "A profile at the intersection of geography and technology. These are the fields I study, practice and progressively develop.",
-      practice: "IN PRACTICE",
-      learning: "LEARNING",
-      academic: "UNIVERSITY STUDIES",
-      developing: "IN DEVELOPMENT",
-
       items: [
         {
           number: "01",
           code: "GEO / SPATIAL",
           title: "Geography & Spatial Analysis",
           description:
-            "Studying territories, understanding spatial dynamics and exploring geographic data to better analyze space.",
+            "Studying territories, understanding spatial dynamics and exploring geographic data.",
           status: "UNIVERSITY STUDIES",
           tags: ["Geography", "Territories", "Spatial analysis"],
         },
@@ -351,7 +352,7 @@ const translations = {
           code: "MAP / CARTO",
           title: "Cartography",
           description:
-            "Developing skills in cartographic representation, map reading and visualization of geographic phenomena.",
+            "Developing skills in cartographic representation, map reading and geographic visualization.",
           status: "LEARNING",
           tags: ["Cartography", "Thematic maps", "GIS"],
         },
@@ -360,7 +361,7 @@ const translations = {
           code: "WEB / FULL STACK",
           title: "Full Stack Development",
           description:
-            "Designing web interfaces and progressively building applications using frontend and backend technologies.",
+            "Designing web interfaces and progressively building frontend and backend applications.",
           status: "IN PRACTICE",
           tags: ["HTML / CSS", "JavaScript / React", "Python / Django"],
         },
@@ -378,16 +379,14 @@ const translations = {
           code: "DATA / AI",
           title: "Data & Artificial Intelligence",
           description:
-            "Exploring data analysis, visualization and the possibilities of artificial intelligence in digital solutions.",
+            "Exploring data analysis, visualization and the possibilities of artificial intelligence.",
           status: "LEARNING",
           tags: ["Python", "Data analysis", "AI"],
         },
       ],
-
       footer: "LEARN · EXPERIMENT · PROGRESS",
     },
 
-    // Projects displayed in the English version.
     projects: {
       index: "04 / PROJECTS",
       eyebrow: "SELECTED WORK",
@@ -451,13 +450,12 @@ const translations = {
             {
               name: "First cartography exercises",
               description:
-                "First steps with QGIS: retrieving OpenStreetMap data and plotting points for five cities in Togo. Learning is ongoing.",
+                "First steps with QGIS: retrieving OpenStreetMap data and plotting points for five cities in Togo.",
               stack: ["QGIS", "OpenStreetMap", "GIS"],
               status: "learning",
             },
           ],
         },
-
         {
           id: "web",
           title: "Web development",
@@ -508,13 +506,31 @@ const translations = {
             {
               name: "Digital vault",
               description:
-                "A JavaScript application project for organizing and protecting digital information. Development is ongoing.",
+                "A JavaScript application project for organizing and protecting digital information.",
               stack: ["JavaScript"],
               status: "inProgress",
             },
           ],
         },
       ],
+    },
+
+    contact: {
+      index: "05 / CONTACT",
+      eyebrow: "LET'S CONNECT",
+      title: "An idea,",
+      titleAccent: "a project?",
+      description:
+        "Have an idea, a collaboration proposal or simply want to talk about geography and technology? I would be happy to connect.",
+      emailLabel: "WRITE TO ME",
+      emailButton: "Send me an email",
+      githubLabel: "FIND ME ON",
+      githubButton: "Visit my GitHub",
+      availability: "OPEN TO DISCUSSIONS AND COLLABORATIONS",
+      footerText: "Building useful solutions, learning and growing.",
+      copyright: "All rights reserved.",
+      location: "KARA, TOGO",
+      backToTop: "BACK TO TOP",
     },
   },
 };
@@ -565,10 +581,6 @@ function App() {
   function toggleTheme() {
     setTheme((current) => (current === "light" ? "dark" : "light"));
   }
-
-  // =====================================================
-  // 3. AFFICHAGE
-  // =====================================================
 
   return (
     <div className="portfolio">
@@ -629,7 +641,7 @@ function App() {
 
       <main>
         {/* =================================================
-            4. PAGE D'ACCUEIL GEOTECH
+            3. PAGE D'ACCUEIL GEOTECH
         ================================================= */}
 
         <section className="hero-section" id="accueil">
@@ -755,29 +767,25 @@ function App() {
           </div>
         </section>
 
-        {/* Bandeau des domaines */}
+        {/* BANDEAU DES DOMAINES */}
         <section className="discipline-strip">
           <span>{t.hero.discipline}</span>
-
           <div>
             <span>01</span> {t.hero.geography}
           </div>
-
           <div>
             <span>02</span> {t.hero.technology}
           </div>
-
           <div>
             <span>03</span> {t.hero.data}
           </div>
-
           <a href="#apropos">
             {t.hero.scroll} <span>↓</span>
           </a>
         </section>
 
         {/* =================================================
-            5. SECTION À PROPOS
+            4. SECTION À PROPOS
         ================================================= */}
 
         <section className="about-section" id="apropos">
@@ -799,7 +807,6 @@ function App() {
           <div className="about-content">
             <div className="about-description">
               <p className="about-intro">{t.about.paragraph}</p>
-
               <p className="about-text">{t.about.paragraphTwo}</p>
 
               <div className="about-note">
@@ -850,10 +857,8 @@ function App() {
                   <span>01 / GEO</span>
                   <span className="dimension-symbol">⌖</span>
                 </div>
-
                 <h3>{t.about.geographyTitle}</h3>
                 <p>{t.about.geographyText}</p>
-
                 <div className="dimension-line"></div>
               </article>
 
@@ -862,10 +867,8 @@ function App() {
                   <span>02 / DEV</span>
                   <span className="dimension-symbol">⌘</span>
                 </div>
-
                 <h3>{t.about.technologyTitle}</h3>
                 <p>{t.about.technologyText}</p>
-
                 <div className="dimension-line"></div>
               </article>
 
@@ -874,10 +877,8 @@ function App() {
                   <span>03 / DATA</span>
                   <span className="dimension-symbol">◈</span>
                 </div>
-
                 <h3>{t.about.dataTitle}</h3>
                 <p>{t.about.dataText}</p>
-
                 <div className="dimension-line"></div>
               </article>
             </div>
@@ -890,7 +891,7 @@ function App() {
         </section>
 
         {/* =================================================
-            6. SECTION EXPERTISES
+            5. SECTION EXPERTISES
         ================================================= */}
 
         <section className="skills-section" id="competences">
@@ -911,7 +912,6 @@ function App() {
             <p className="skills-introduction">{t.skills.introduction}</p>
           </div>
 
-          {/* Liste des domaines */}
           <div className="skills-list">
             {t.skills.items.map((item) => (
               <article className="skill-item" key={item.number}>
@@ -946,7 +946,7 @@ function App() {
         </section>
 
         {/* =================================================
-            7. SECTION PROJETS — GEO × TECH
+            6. SECTION PROJETS
         ================================================= */}
 
         <section className="projects-section" id="projets">
@@ -967,7 +967,6 @@ function App() {
             <p className="projects-introduction">{t.projects.introduction}</p>
           </div>
 
-          {/* Les projets sont regroupés par domaine. */}
           {t.projects.groups.map((group) => (
             <div className="project-group" key={group.id}>
               <div className="project-group-heading">
@@ -987,7 +986,6 @@ function App() {
                         className={`project-status status-${project.status}`}
                       >
                         <span className="project-status-dot"></span>
-
                         {project.status === "completed"
                           ? t.projects.completed
                           : project.status === "learning"
@@ -997,7 +995,6 @@ function App() {
                     </div>
 
                     <h4>{project.name}</h4>
-
                     <p className="project-description">{project.description}</p>
 
                     <div className="project-stack">
@@ -1039,10 +1036,8 @@ function App() {
             </div>
           ))}
 
-          {/* Lien vers le profil GitHub complet */}
           <div className="projects-github">
             <span>GITHUB / ABDOULRIDWAN2-COMMITS</span>
-
             <a
               href="https://github.com/abdoulridwan2-commits"
               target="_blank"
@@ -1057,7 +1052,102 @@ function App() {
             <span>AR. — 04 / 05</span>
           </div>
         </section>
+
+        {/* =================================================
+            7. SECTION CONTACT
+        ================================================= */}
+
+        <section className="contact-section" id="contact">
+          <div className="contact-index">
+            <span className="index-line"></span>
+            {t.contact.index}
+          </div>
+
+          <div className="contact-content">
+            <div className="contact-main">
+              <p className="contact-eyebrow">{t.contact.eyebrow}</p>
+
+              <h2>
+                {t.contact.title}
+                <br />
+                <span>{t.contact.titleAccent}</span>
+              </h2>
+
+              <p className="contact-description">{t.contact.description}</p>
+
+              <div className="contact-availability">
+                <span className="availability-dot"></span>
+                {t.contact.availability}
+              </div>
+            </div>
+
+            <div className="contact-panel">
+              <div className="contact-method">
+                <span className="contact-method-label">
+                  {t.contact.emailLabel}
+                </span>
+
+                {/* Remplacer cette adresse par ton adresse réelle. */}
+                <a href="mailto:abdoulridwan2@gmail.com">
+                  {t.contact.emailButton} <span>↗</span>
+                </a>
+              </div>
+
+              <div className="contact-method">
+                <span className="contact-method-label">
+                  {t.contact.githubLabel}
+                </span>
+
+                <a
+                  href="https://github.com/abdoulridwan2-commits"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t.contact.githubButton} <span>↗</span>
+                </a>
+              </div>
+
+              <div className="contact-coordinate">
+                <span>LOCATION</span>
+                <strong>{t.contact.location}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div className="contact-bottom">
+            <span>GEO × TECH × INNOVATION</span>
+            <span>09°33'N / 01°11'E</span>
+          </div>
+        </section>
       </main>
+
+      {/* =================================================
+          8. PIED DE PAGE
+      ================================================= */}
+
+      <footer className="site-footer">
+        <a href="#accueil" className="footer-logo">
+          AR<span>.</span>
+          <small>GEOTECH</small>
+        </a>
+
+        <p className="footer-description">{t.contact.footerText}</p>
+
+        <div className="footer-links">
+          <a href="#apropos">{t.nav.about}</a>
+          <a href="#competences">{t.nav.skills}</a>
+          <a href="#projets">{t.nav.projects}</a>
+          <a href="#contact">{t.nav.contact}</a>
+        </div>
+
+        <div className="footer-bottom">
+          <span>
+            © {new Date().getFullYear()} Abdoulaye Ridwan. {t.contact.copyright}
+          </span>
+
+          <a href="#accueil">{t.contact.backToTop} ↑</a>
+        </div>
+      </footer>
     </div>
   );
 }

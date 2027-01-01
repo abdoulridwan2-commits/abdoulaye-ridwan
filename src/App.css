@@ -1453,3 +1453,498 @@ a {
     line-height: 1.7;
   }
 }
+
+/* =====================================================
+   19. SECTION CONTACT
+===================================================== */
+
+.contact-section {
+  padding: 110px 8%;
+  background: var(--surface-secondary);
+  border-top: 1px solid var(--border);
+}
+
+.contact-index {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 8%;
+  align-items: center;
+  margin-top: 65px;
+}
+
+.contact-eyebrow {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.contact-main h2 {
+  margin-top: 18px;
+  color: var(--heading);
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+}
+
+.contact-main h2 span {
+  color: var(--primary);
+}
+
+.contact-description {
+  max-width: 550px;
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.contact-availability {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.availability-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  background: #6b9b7d;
+  border-radius: 50%;
+}
+
+.contact-panel {
+  padding: 30px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.contact-method {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-method-label {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.contact-method a {
+  display: inline-block;
+  margin-top: 13px;
+  color: var(--heading);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contact-method a:hover {
+  color: var(--primary);
+}
+
+.contact-method a span {
+  margin-left: 8px;
+  color: var(--primary);
+}
+
+.contact-coordinate {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.contact-coordinate span {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.contact-coordinate strong {
+  color: var(--heading);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.contact-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 75px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* =====================================================
+   20. FOOTER
+===================================================== */
+
+.site-footer {
+  padding: 45px 8% 25px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  color: var(--heading);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  text-decoration: none;
+}
+
+.footer-logo > span {
+  color: var(--primary);
+}
+
+.footer-logo small {
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.footer-description {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.footer-links a {
+  color: var(--text);
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--primary);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 35px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.footer-bottom a {
+  color: var(--primary);
+  font-size: 9px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+/* =====================================================
+   21. AJUSTEMENTS DES ÉLÉMENTS CARTOGRAPHIQUES
+===================================================== */
+
+.compass {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: var(--primary);
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.compass-arrow {
+  font-size: 22px;
+}
+
+.map-scale {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-family: monospace;
+  font-size: 9px;
+}
+
+.map-scale > span {
+  width: 35px;
+  height: 4px;
+  border-right: 1px solid var(--primary);
+  border-left: 1px solid var(--primary);
+  border-top: 1px solid var(--primary);
+}
+
+.visual-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  margin-top: 18px;
+  color: var(--muted);
+}
+
+.visual-caption > span {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.visual-caption strong {
+  color: var(--heading);
+  font-size: 17px;
+}
+
+.info-label {
+  display: block;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.map-information > div {
+  padding: 12px;
+  background: var(--surface-secondary);
+}
+
+.map-information > div strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--heading);
+  font-size: 12px;
+}
+
+.map-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: #6b9b7d;
+  border-radius: 50%;
+}
+
+/* =====================================================
+   22. AJUSTEMENTS DE LA SECTION À PROPOS
+===================================================== */
+
+.about-eyebrow {
+  margin-top: 42px;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.about-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.note-symbol {
+  color: var(--primary);
+  font-size: 19px;
+}
+
+.about-note p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.notebook-top,
+.notebook-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.notebook-top {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.notebook-symbol {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 25px auto;
+}
+
+.notebook-circle {
+  width: 65px;
+  height: 65px;
+  border: 1px solid var(--primary);
+  border-radius: 50%;
+}
+
+.notebook-circle::before {
+  position: absolute;
+  inset: 13px;
+  content: "";
+  border: 1px dashed var(--map-line);
+  border-radius: 50%;
+}
+
+.notebook-cross {
+  position: absolute;
+  color: var(--primary);
+  font-size: 25px;
+}
+
+.notebook-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notebook-details > div > span {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.notebook-details strong {
+  color: var(--heading);
+  font-size: 13px;
+}
+
+.notebook-bottom {
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+
+.dimensions-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.dimension-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dimension-symbol {
+  font-size: 20px !important;
+}
+
+.dimension-line {
+  width: 35px;
+  height: 2px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-bottom: 2px solid var(--primary);
+}
+
+/* =====================================================
+   23. RESPONSIVE CONTACT ET FOOTER
+===================================================== */
+
+@media (max-width: 850px) {
+  .contact-section {
+    padding: 85px 6%;
+  }
+
+  .contact-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .contact-panel {
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 520px) {
+  .contact-section {
+    padding: 70px 5%;
+  }
+
+  .contact-main h2 {
+    letter-spacing: -1.5px;
+  }
+
+  .contact-panel {
+    padding: 20px;
+  }
+
+  .contact-bottom {
+    flex-direction: column;
+    line-height: 1.8;
+  }
+
+  .site-footer {
+    padding: 35px 5% 20px;
+  }
+
+  .footer-links {
+    gap: 16px;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    line-height: 1.8;
+  }
+}
