@@ -2405,3 +2405,72 @@ select:focus-visible {
     scroll-behavior: auto;
   }
 }
+
+/* =====================================================
+   31. CORRECTION — BARRE DE NAVIGATION DES DIAPOSITIVES
+===================================================== */
+
+/* Le portfolio doit organiser les éléments verticalement
+   sans que la barre du bas recouvre le contenu. */
+.hybrid-portfolio {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+
+/* La zone centrale prend la place nécessaire au contenu. */
+.hybrid-portfolio .slide-viewport {
+  flex: 1 0 auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+/* On laisse suffisamment d'espace en bas de chaque diapositive. */
+.hybrid-portfolio .slide {
+  min-height: calc(100vh - 165px);
+  padding-bottom: 65px;
+}
+
+/* La barre reste dans le flux normal, sous le contenu. */
+.hybrid-portfolio .slide-controls {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 5;
+  min-height: 75px;
+  margin-top: 0;
+}
+
+/* L'accueil ne doit plus étirer son bandeau sous la barre. */
+.hybrid-portfolio .slide.hero-section {
+  padding-bottom: 55px;
+}
+
+.hybrid-portfolio .slide.hero-section .discipline-strip {
+  margin-bottom: 0;
+}
+
+/* Le footer reste dans la section Contact sans déborder. */
+.hybrid-portfolio .slide.contact-section .site-footer {
+  margin-bottom: 0;
+}
+
+/* Ajustements pour les petits écrans. */
+@media (max-width: 520px) {
+  .hybrid-portfolio .slide {
+    min-height: auto;
+    padding-bottom: 45px;
+  }
+
+  .hybrid-portfolio .slide.hero-section {
+    padding-bottom: 45px;
+  }
+
+  .hybrid-portfolio .slide.hero-section .discipline-strip {
+    margin-bottom: 0;
+  }
+
+  .hybrid-portfolio .slide-controls {
+    min-height: 68px;
+  }
+}
