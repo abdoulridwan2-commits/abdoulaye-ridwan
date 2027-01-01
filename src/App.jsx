@@ -1087,7 +1087,7 @@ function App() {
                   {t.contact.emailLabel}
                 </span>
 
-                {/* Remplacer cette adresse par ton adresse réelle. */}
+                {/*adresse réelle. */}
                 <a href="mailto:abdoulridwan2@gmail.com">
                   {t.contact.emailButton} <span>↗</span>
                 </a>
@@ -1137,7 +1137,14 @@ function App() {
           <a href="#apropos">{t.nav.about}</a>
           <a href="#competences">{t.nav.skills}</a>
           <a href="#projets">{t.nav.projects}</a>
-          <a href="#contact">{t.nav.contact}</a>
+          {/* Lien de contact : ferme aussi le menu sur mobile. */}
+          <a
+            href="#contact"
+            className="nav-contact"
+            onClick={() => setMenuOpen(false)}
+          >
+            {t.nav.talk} <span>↗</span>
+          </a>
         </div>
 
         <div className="footer-bottom">

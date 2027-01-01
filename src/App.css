@@ -1948,3 +1948,20 @@ a {
     line-height: 1.8;
   }
 }
+/* Amélioration de l'affichage et de l'accessibilité */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.contact-method a,
+.footer-links a,
+.footer-bottom a {
+  transition: color 0.2s ease;
+}
+
+.site-footer {
+  line-height: 1.7;
+}
