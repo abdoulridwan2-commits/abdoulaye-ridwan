@@ -2474,3 +2474,40 @@ select:focus-visible {
     min-height: 68px;
   }
 }
+
+/* =====================================================
+   32. ICÔNES ET LIENS DE CONTACT
+===================================================== */
+
+/* Organisation des liens et de leurs icônes */
+.contact-method a {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 14px;
+}
+
+/* Style des icônes e-mail, LinkedIn et téléphone */
+.contact-method a .contact-icon {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: 0;
+  color: var(--primary);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* Effet au survol des icônes */
+.contact-method a:hover .contact-icon {
+  color: white;
+  background: var(--primary);
+  border-color: var(--primary);
+}

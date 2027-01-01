@@ -1080,6 +1080,7 @@ function App() {
               {t.contact.index}
             </div>
 
+            {/* Contenu principal de la section Contact */}
             <div className="contact-content">
               <div className="contact-main">
                 <p className="contact-eyebrow">{t.contact.eyebrow}</p>
@@ -1098,29 +1099,48 @@ function App() {
                 </div>
               </div>
 
+              {/* Panneau regroupant les moyens de contact */}
               <div className="contact-panel">
+                {/* Adresse e-mail */}
                 <div className="contact-method">
                   <span className="contact-method-label">
                     {t.contact.emailLabel}
                   </span>
+
                   <a href="mailto:abdoulridwan2@gmail.com">
-                    {t.contact.emailButton} <span>↗</span>
+                    <span className="contact-icon">✉</span>
+                    abdoulridwan2@gmail.com
+                    <span>↗</span>
                   </a>
                 </div>
 
+                {/* Profil LinkedIn */}
                 <div className="contact-method">
-                  <span className="contact-method-label">
-                    {t.contact.githubLabel}
-                  </span>
+                  <span className="contact-method-label">LINKEDIN</span>
+
                   <a
-                    href="https://github.com/abdoulridwan2-commits"
+                    href="https://www.linkedin.com/in/ridwan-abdoul-0b7a0a36a"
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                   >
-                    {t.contact.githubButton} <span>↗</span>
+                    <span className="contact-icon">in</span>
+                    Mon profil LinkedIn
+                    <span>↗</span>
                   </a>
                 </div>
 
+                {/* Numéro de téléphone */}
+                <div className="contact-method">
+                  <span className="contact-method-label">TÉLÉPHONE</span>
+
+                  <a href="tel:+22871713442">
+                    <span className="contact-icon">☎</span>
+                    +228 71 71 34 42
+                    <span>↗</span>
+                  </a>
+                </div>
+
+                {/* Localisation */}
                 <div className="contact-coordinate">
                   <span>LOCATION</span>
                   <strong>{t.contact.location}</strong>
@@ -1128,18 +1148,22 @@ function App() {
               </div>
             </div>
 
+            {/* Informations complémentaires */}
             <div className="contact-bottom">
               <span>GEO × TECH × INNOVATION</span>
               <span>09°33'N / 01°11'E</span>
             </div>
 
+            {/* Pied de page */}
             <footer className="site-footer">
               <p className="footer-description">{t.contact.footerText}</p>
+
               <div className="footer-bottom">
                 <span>
                   © {new Date().getFullYear()} Abdoulaye Ridwan.{" "}
                   {t.contact.copyright}
                 </span>
+
                 <span>AR. — GEOTECH</span>
               </div>
             </footer>
