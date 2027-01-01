@@ -540,66 +540,75 @@ const translations = {
 // =====================================================
 
 function App() {
-  // Le thème choisi est conservé dans le navigateur.
+  // Thème et langue conservés dans le navigateur.
   const [theme, setTheme] = useState(
     () => localStorage.getItem("portfolio-theme") || "light",
   );
-
-  // La langue choisie est également mémorisée.
   const [language, setLanguage] = useState(
     () => localStorage.getItem("portfolio-language") || "fr",
   );
 
-  // État du menu sur les petits écrans.
+  // Diapositive actuellement affichée : 0 à 4.
+  const [activeSlide, setActiveSlide] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Application du thème au document.
+  const t = translations[language];
+
+  // Les cinq sections principales du portfolio.
+  const navigation = [
+    { label: t.nav.home, number: "01" },
+    { label: t.nav.about, number: "02" },
+    { label: t.nav.skills, number: "03" },
+    { label: t.nav.projects, number: "04" },
+    { label: t.nav.contact, number: "05" },
+  ];
+
+  // Synchronisation du thème et de la langue.
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("portfolio-theme", theme);
   }, [theme]);
 
-  // Application de la langue au document.
   useEffect(() => {
     document.documentElement.lang = language;
     localStorage.setItem("portfolio-language", language);
   }, [language]);
 
-  // Traductions utilisées dans toute la page.
-  const t = translations[language];
+  // Change de diapositive et ferme le menu mobile.
+  function goToSlide(index) {
+    const nextIndex = Math.max(0, Math.min(index, 4));
+    setActiveSlide(nextIndex);
+    setMenuOpen(false);
+  }
 
-  // Liens de navigation.
-  const navigation = [
-    { label: t.nav.home, href: "#accueil" },
-    { label: t.nav.about, href: "#apropos" },
-    { label: t.nav.skills, href: "#competences" },
-    { label: t.nav.projects, href: "#projets" },
-    { label: t.nav.contact, href: "#contact" },
-  ];
-
-  // Inversion du thème.
   function toggleTheme() {
     setTheme((current) => (current === "light" ? "dark" : "light"));
   }
 
   return (
-    <div className="portfolio">
-      {/* EN-TÊTE ET NAVIGATION */}
+    <div className="portfolio hybrid-portfolio">
+      {/* EN-TÊTE FIXE */}
       <header className="navbar">
-        <a href="#accueil" className="logo">
+        <button
+          type="button"
+          className="logo"
+          onClick={() => goToSlide(0)}
+          aria-label="Retour à l'accueil"
+        >
           AR<span>.</span>
           <small>GEOTECH</small>
-        </a>
+        </button>
 
         <nav className={menuOpen ? "nav-links active" : "nav-links"}>
-          {navigation.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={() => setMenuOpen(false)}
+          {navigation.map((item, index) => (
+            <button
+              type="button"
+              key={item.number}
+              className={activeSlide === index ? "nav-item active" : "nav-item"}
+              onClick={() => goToSlide(index)}
             >
               {item.label}
-            </a>
+            </button>
           ))}
         </nav>
 
@@ -623,9 +632,13 @@ function App() {
             {theme === "light" ? "☾" : "☀"}
           </button>
 
-          <a href="#contact" className="nav-contact">
+          <button
+            type="button"
+            className="nav-contact"
+            onClick={() => goToSlide(4)}
+          >
             {t.nav.talk} <span>↗</span>
-          </a>
+          </button>
         </div>
 
         <button
@@ -639,157 +652,154 @@ function App() {
         </button>
       </header>
 
-      <main>
-        {/* =================================================
-            3. PAGE D'ACCUEIL GEOTECH
-        ================================================= */}
-
-        <section className="hero-section" id="accueil">
-          <div className="hero-content">
-            <div className="hero-index">
-              <span className="index-line"></span>
-              {t.hero.index}
-            </div>
-
-            <div className="hero-location">
-              <span className="location-marker">●</span>
-              {t.hero.location}
-            </div>
-
-            <p className="hero-greeting">{t.hero.greeting}</p>
-
-            <h1>
-              Abdoulaye
-              <br />
-              <span>Ridwan.</span>
-            </h1>
-
-            <div className="hero-profession">
-              <p>{t.hero.title}</p>
-              <p>{t.hero.profession}</p>
-            </div>
-
-            <p className="hero-description">{t.hero.description}</p>
-
-            <div className="hero-buttons">
-              <a href="#projets" className="primary-button">
-                {t.hero.projects} <span>↗</span>
-              </a>
-
-              <a href="#contact" className="secondary-button">
-                {t.hero.contact}
-              </a>
-            </div>
-
-            <div className="hero-signature">
-              <span className="signature-line"></span>
-              <span>GEOGRAPHY × TECHNOLOGY × INNOVATION</span>
-            </div>
-          </div>
-
-          {/* Colonne droite : univers cartographique */}
-          <div className="hero-visual">
-            <div className="map-panel">
-              <div className="map-top">
-                <span>{t.hero.mapLabel}</span>
-                <span className="map-number">01 / 05</span>
+      {/* ZONE DES DIAPOSITIVES */}
+      <main className="slide-viewport">
+        {/* 01 — ACCUEIL */}
+        {activeSlide === 0 && (
+          <section className="slide hero-section" id="accueil">
+            <div className="hero-content">
+              <div className="hero-index">
+                <span className="index-line"></span>
+                {t.hero.index}
               </div>
 
-              <div className="topographic-map">
-                <svg
-                  className="contour-lines"
-                  viewBox="0 0 600 600"
-                  preserveAspectRatio="xMidYMid slice"
-                  aria-hidden="true"
+              <div className="hero-location">
+                <span className="location-marker">●</span>
+                {t.hero.location}
+              </div>
+
+              <p className="hero-greeting">{t.hero.greeting}</p>
+
+              <h1>
+                Abdoulaye
+                <br />
+                <span>Ridwan.</span>
+              </h1>
+
+              <div className="hero-profession">
+                <p>{t.hero.title}</p>
+                <p>{t.hero.profession}</p>
+              </div>
+
+              <p className="hero-description">{t.hero.description}</p>
+
+              <div className="hero-buttons">
+                <button
+                  type="button"
+                  className="primary-button"
+                  onClick={() => goToSlide(3)}
                 >
-                  <path d="M-40 130 C90 20 150 220 270 120 S460 20 650 130" />
-                  <path d="M-40 160 C90 50 150 250 270 150 S460 50 650 160" />
-                  <path d="M-40 190 C90 80 150 280 270 180 S460 80 650 190" />
-                  <path d="M-40 220 C90 110 150 310 270 210 S460 110 650 220" />
-                  <path d="M-40 250 C90 140 150 340 270 240 S460 140 650 250" />
-                  <path d="M-40 400 C100 280 190 500 310 390 S490 290 650 400" />
-                  <path d="M-40 430 C100 310 190 530 310 420 S490 320 650 430" />
-                  <path d="M-40 460 C100 340 190 560 310 450 S490 350 650 460" />
-                  <path d="M-40 490 C100 370 190 590 310 480 S490 380 650 490" />
-                  <path d="M-40 520 C100 400 190 620 310 510 S490 410 650 520" />
-                </svg>
+                  {t.hero.projects} <span>↗</span>
+                </button>
 
-                <div className="map-grid"></div>
-
-                <span className="map-coordinate coordinate-one">09°33'N</span>
-                <span className="map-coordinate coordinate-two">01°11'E</span>
-
-                <div className="map-marker">
-                  <span className="marker-pulse"></span>
-                  <span className="marker-center"></span>
-                </div>
-
-                <div className="map-place">
-                  <span className="place-dot"></span>
-                  KARA
-                  <small>TOGO / WEST AFRICA</small>
-                </div>
-
-                <div className="compass">
-                  <span>N</span>
-                  <span className="compass-arrow">↑</span>
-                </div>
-
-                <div className="map-scale">
-                  <span></span>
-                  <small>0 — 10 KM</small>
-                </div>
+                <button
+                  type="button"
+                  className="secondary-button"
+                  onClick={() => goToSlide(4)}
+                >
+                  {t.hero.contact}
+                </button>
               </div>
 
-              <div className="map-information">
-                <div>
-                  <span className="info-label">{t.hero.latitude}</span>
-                  <strong>09° 33′ N</strong>
-                </div>
-
-                <div>
-                  <span className="info-label">{t.hero.longitude}</span>
-                  <strong>01° 11′ E</strong>
-                </div>
-
-                <div className="map-status">
-                  <span className="status-dot"></span>
-                  {t.hero.status}
-                </div>
+              <div className="hero-signature">
+                <span className="signature-line"></span>
+                <span>GEOGRAPHY × TECHNOLOGY × INNOVATION</span>
               </div>
             </div>
 
-            <div className="visual-caption">
-              <span>01 — GEO / TECH</span>
-              <strong>{t.hero.mapTitle}</strong>
-              <strong>{t.hero.mapSubtitle}</strong>
+            <div className="hero-visual">
+              <div className="map-panel">
+                <div className="map-top">
+                  <span>{t.hero.mapLabel}</span>
+                  <span className="map-number">01 / 05</span>
+                </div>
+
+                <div className="topographic-map">
+                  <svg
+                    className="contour-lines"
+                    viewBox="0 0 600 600"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <path d="M-40 130 C90 20 150 220 270 120 S460 20 650 130" />
+                    <path d="M-40 160 C90 50 150 250 270 150 S460 50 650 160" />
+                    <path d="M-40 190 C90 80 150 280 270 180 S460 80 650 190" />
+                    <path d="M-40 220 C90 110 150 310 270 210 S460 110 650 220" />
+                    <path d="M-40 250 C90 140 150 340 270 240 S460 140 650 250" />
+                    <path d="M-40 400 C100 280 190 500 310 390 S490 290 650 400" />
+                    <path d="M-40 430 C100 310 190 530 310 420 S490 320 650 430" />
+                    <path d="M-40 460 C100 340 190 560 310 450 S490 350 650 460" />
+                    <path d="M-40 490 C100 370 190 590 310 480 S490 380 650 490" />
+                    <path d="M-40 520 C100 400 190 620 310 510 S490 410 650 520" />
+                  </svg>
+
+                  <div className="map-grid"></div>
+                  <span className="map-coordinate coordinate-one">09°33'N</span>
+                  <span className="map-coordinate coordinate-two">01°11'E</span>
+
+                  <div className="map-marker">
+                    <span className="marker-pulse"></span>
+                    <span className="marker-center"></span>
+                  </div>
+
+                  <div className="map-place">
+                    <span className="place-dot"></span>
+                    KARA
+                    <small>TOGO / WEST AFRICA</small>
+                  </div>
+
+                  <div className="compass">
+                    <span>N</span>
+                    <span className="compass-arrow">↑</span>
+                  </div>
+
+                  <div className="map-scale">
+                    <span></span>
+                    <small>0 — 10 KM</small>
+                  </div>
+                </div>
+
+                <div className="map-information">
+                  <div>
+                    <span className="info-label">{t.hero.latitude}</span>
+                    <strong>09° 33′ N</strong>
+                  </div>
+                  <div>
+                    <span className="info-label">{t.hero.longitude}</span>
+                    <strong>01° 11′ E</strong>
+                  </div>
+                  <div className="map-status">
+                    <span className="status-dot"></span>
+                    {t.hero.status}
+                  </div>
+                </div>
+              </div>
+
+              <div className="visual-caption">
+                <span>01 — GEO / TECH</span>
+                <strong>{t.hero.mapTitle}</strong>
+                <strong>{t.hero.mapSubtitle}</strong>
+              </div>
             </div>
-          </div>
-        </section>
 
-        {/* BANDEAU DES DOMAINES */}
-        <section className="discipline-strip">
-          <span>{t.hero.discipline}</span>
-          <div>
-            <span>01</span> {t.hero.geography}
-          </div>
-          <div>
-            <span>02</span> {t.hero.technology}
-          </div>
-          <div>
-            <span>03</span> {t.hero.data}
-          </div>
-          <a href="#apropos">
-            {t.hero.scroll} <span>↓</span>
-          </a>
-        </section>
+            <div className="discipline-strip">
+              <span>{t.hero.discipline}</span>
+              <div>
+                <span>01</span> {t.hero.geography}
+              </div>
+              <div>
+                <span>02</span> {t.hero.technology}
+              </div>
+              <div>
+                <span>03</span> {t.hero.data}
+              </div>
+            </div>
+          </section>
+        )}
 
-        {/* =================================================
-            4. SECTION À PROPOS
-        ================================================= */}
-
-        <section className="about-section" id="apropos">
-          <div className="about-heading">
+        {/* 02 — À PROPOS */}
+        {activeSlide === 1 && (
+          <section className="slide about-section" id="apropos">
             <div className="about-index">
               <span className="index-line"></span>
               {t.about.index}
@@ -797,33 +807,41 @@ function App() {
 
             <p className="about-eyebrow">{t.about.eyebrow}</p>
 
-            <h2>
-              {t.about.title}
-              <br />
-              <span>{t.about.titleAccent}</span>
-            </h2>
-          </div>
+            <div className="about-content">
+              <div className="about-description">
+                <h2>
+                  {t.about.title}
+                  <br />
+                  <span>{t.about.titleAccent}</span>
+                </h2>
 
-          <div className="about-content">
-            <div className="about-description">
-              <p className="about-intro">{t.about.paragraph}</p>
-              <p className="about-text">{t.about.paragraphTwo}</p>
+                <p className="about-intro">{t.about.paragraph}</p>
+                <p className="about-text">{t.about.paragraphTwo}</p>
 
-              <div className="about-note">
-                <span className="note-symbol">✳</span>
-                <p>{t.about.note}</p>
+                <div className="about-note">
+                  <span className="note-symbol">✳</span>
+                  <p>{t.about.note}</p>
+                </div>
+              </div>
+
+              {/* Portrait personnel : fichier placé dans public/portrait.jpg */}
+              <div className="portrait-panel">
+                <img
+                  src="/portrait.jpg"
+                  alt="Portrait d'Abdoulaye Ridwan"
+                  className="about-portrait"
+                />
+                <div className="portrait-caption">
+                  <span>ABDOULAYE RIDWAN</span>
+                  <span>KARA, TOGO</span>
+                </div>
               </div>
             </div>
 
-            <aside className="about-notebook">
+            <div className="about-notebook">
               <div className="notebook-top">
                 <span>FIELD NOTES / 001</span>
                 <span>GEO × TECH</span>
-              </div>
-
-              <div className="notebook-symbol">
-                <span className="notebook-circle"></span>
-                <span className="notebook-cross">+</span>
               </div>
 
               <div className="notebook-details">
@@ -831,7 +849,6 @@ function App() {
                   <span>{t.about.locationLabel}</span>
                   <strong>{t.about.location}</strong>
                 </div>
-
                 <div>
                   <span>{t.about.statusLabel}</span>
                   <strong>{t.about.status}</strong>
@@ -842,60 +859,57 @@ function App() {
                 <span>09°33'N / 01°11'E</span>
                 <span>TOGO</span>
               </div>
-            </aside>
-          </div>
-
-          <div className="about-dimensions">
-            <div className="dimensions-heading">
-              <span>{t.about.dimensions}</span>
-              <span>01 — 03</span>
             </div>
 
-            <div className="dimension-grid">
-              <article className="dimension-card">
-                <div className="dimension-top">
-                  <span>01 / GEO</span>
-                  <span className="dimension-symbol">⌖</span>
-                </div>
-                <h3>{t.about.geographyTitle}</h3>
-                <p>{t.about.geographyText}</p>
-                <div className="dimension-line"></div>
-              </article>
+            <div className="about-dimensions">
+              <div className="dimensions-heading">
+                <span>{t.about.dimensions}</span>
+                <span>01 — 03</span>
+              </div>
 
-              <article className="dimension-card">
-                <div className="dimension-top">
-                  <span>02 / DEV</span>
-                  <span className="dimension-symbol">⌘</span>
-                </div>
-                <h3>{t.about.technologyTitle}</h3>
-                <p>{t.about.technologyText}</p>
-                <div className="dimension-line"></div>
-              </article>
+              <div className="dimension-grid">
+                <article className="dimension-card">
+                  <div className="dimension-top">
+                    <span>01 / GEO</span>
+                    <span className="dimension-symbol">⌖</span>
+                  </div>
+                  <h3>{t.about.geographyTitle}</h3>
+                  <p>{t.about.geographyText}</p>
+                  <div className="dimension-line"></div>
+                </article>
 
-              <article className="dimension-card">
-                <div className="dimension-top">
-                  <span>03 / DATA</span>
-                  <span className="dimension-symbol">◈</span>
-                </div>
-                <h3>{t.about.dataTitle}</h3>
-                <p>{t.about.dataText}</p>
-                <div className="dimension-line"></div>
-              </article>
+                <article className="dimension-card">
+                  <div className="dimension-top">
+                    <span>02 / DEV</span>
+                    <span className="dimension-symbol">⌘</span>
+                  </div>
+                  <h3>{t.about.technologyTitle}</h3>
+                  <p>{t.about.technologyText}</p>
+                  <div className="dimension-line"></div>
+                </article>
+
+                <article className="dimension-card">
+                  <div className="dimension-top">
+                    <span>03 / DATA</span>
+                    <span className="dimension-symbol">◈</span>
+                  </div>
+                  <h3>{t.about.dataTitle}</h3>
+                  <p>{t.about.dataText}</p>
+                  <div className="dimension-line"></div>
+                </article>
+              </div>
             </div>
-          </div>
 
-          <div className="about-footer">
-            <span>{t.about.footer}</span>
-            <span>AR. — 2026 / 2027</span>
-          </div>
-        </section>
+            <div className="about-footer">
+              <span>{t.about.footer}</span>
+              <span>AR. — 2026 / 2027</span>
+            </div>
+          </section>
+        )}
 
-        {/* =================================================
-            5. SECTION EXPERTISES
-        ================================================= */}
-
-        <section className="skills-section" id="competences">
-          <div className="skills-heading">
+        {/* 03 — EXPERTISES */}
+        {activeSlide === 2 && (
+          <section className="slide skills-section" id="competences">
             <div className="skills-index">
               <span className="index-line"></span>
               {t.skills.index}
@@ -903,54 +917,51 @@ function App() {
 
             <p className="skills-eyebrow">{t.skills.eyebrow}</p>
 
-            <h2>
-              {t.skills.title}
-              <br />
-              <span>{t.skills.titleAccent}</span>
-            </h2>
+            <div className="skills-heading">
+              <h2>
+                {t.skills.title}
+                <br />
+                <span>{t.skills.titleAccent}</span>
+              </h2>
+              <p className="skills-introduction">{t.skills.introduction}</p>
+            </div>
 
-            <p className="skills-introduction">{t.skills.introduction}</p>
-          </div>
-
-          <div className="skills-list">
-            {t.skills.items.map((item) => (
-              <article className="skill-item" key={item.number}>
-                <div className="skill-reference">
-                  <span className="skill-number">{item.number}</span>
-                  <span className="skill-code">{item.code}</span>
-                </div>
-
-                <div className="skill-main">
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-
-                  <div className="skill-tags">
-                    {item.tags.map((tag) => (
-                      <span key={tag}>{tag}</span>
-                    ))}
+            <div className="skills-list">
+              {t.skills.items.map((item) => (
+                <article className="skill-item" key={item.number}>
+                  <div className="skill-reference">
+                    <span className="skill-number">{item.number}</span>
+                    <span className="skill-code">{item.code}</span>
                   </div>
-                </div>
 
-                <div className="skill-status">
-                  <span className="skill-status-dot"></span>
-                  <span>{item.status}</span>
-                </div>
-              </article>
-            ))}
-          </div>
+                  <div className="skill-main">
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                    <div className="skill-tags">
+                      {item.tags.map((tag) => (
+                        <span key={tag}>{tag}</span>
+                      ))}
+                    </div>
+                  </div>
 
-          <div className="skills-footer">
-            <span>{t.skills.footer}</span>
-            <span>AR. — 03 / 05</span>
-          </div>
-        </section>
+                  <div className="skill-status">
+                    <span className="skill-status-dot"></span>
+                    <span>{item.status}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
 
-        {/* =================================================
-            6. SECTION PROJETS
-        ================================================= */}
+            <div className="skills-footer">
+              <span>{t.skills.footer}</span>
+              <span>AR. — 03 / 05</span>
+            </div>
+          </section>
+        )}
 
-        <section className="projects-section" id="projets">
-          <div className="projects-heading">
+        {/* 04 — PROJETS EN CARROUSEL */}
+        {activeSlide === 3 && (
+          <section className="slide projects-section" id="projets">
             <div className="projects-index">
               <span className="index-line"></span>
               {t.projects.index}
@@ -958,203 +969,222 @@ function App() {
 
             <p className="projects-eyebrow">{t.projects.eyebrow}</p>
 
-            <h2>
-              {t.projects.title}
-              <br />
-              <span>{t.projects.titleAccent}</span>
-            </h2>
-
-            <p className="projects-introduction">{t.projects.introduction}</p>
-          </div>
-
-          {t.projects.groups.map((group) => (
-            <div className="project-group" key={group.id}>
-              <div className="project-group-heading">
-                <h3>{group.title}</h3>
-                <span>{group.code}</span>
-              </div>
-
-              <div className="projects-grid">
-                {group.items.map((project, index) => (
-                  <article className="project-card" key={project.name}>
-                    <div className="project-card-top">
-                      <span className="project-number">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-
-                      <span
-                        className={`project-status status-${project.status}`}
-                      >
-                        <span className="project-status-dot"></span>
-                        {project.status === "completed"
-                          ? t.projects.completed
-                          : project.status === "learning"
-                            ? t.projects.learning
-                            : t.projects.inProgress}
-                      </span>
-                    </div>
-
-                    <h4>{project.name}</h4>
-                    <p className="project-description">{project.description}</p>
-
-                    <div className="project-stack">
-                      {project.stack.map((technology) => (
-                        <span key={technology}>{technology}</span>
-                      ))}
-                    </div>
-
-                    <div className="project-links">
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {t.projects.live} <span>↗</span>
-                        </a>
-                      )}
-
-                      {project.repo && (
-                        <a href={project.repo} target="_blank" rel="noreferrer">
-                          {t.projects.github} <span>↗</span>
-                        </a>
-                      )}
-
-                      {project.backend && (
-                        <a
-                          href={project.backend}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          Backend <span>↗</span>
-                        </a>
-                      )}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          ))}
-
-          <div className="projects-github">
-            <span>GITHUB / ABDOULRIDWAN2-COMMITS</span>
-            <a
-              href="https://github.com/abdoulridwan2-commits"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t.projects.profile} <span>↗</span>
-            </a>
-          </div>
-
-          <div className="projects-footer">
-            <span>{t.projects.footer}</span>
-            <span>AR. — 04 / 05</span>
-          </div>
-        </section>
-
-        {/* =================================================
-            7. SECTION CONTACT
-        ================================================= */}
-
-        <section className="contact-section" id="contact">
-          <div className="contact-index">
-            <span className="index-line"></span>
-            {t.contact.index}
-          </div>
-
-          <div className="contact-content">
-            <div className="contact-main">
-              <p className="contact-eyebrow">{t.contact.eyebrow}</p>
-
+            <div className="projects-heading">
               <h2>
-                {t.contact.title}
+                {t.projects.title}
                 <br />
-                <span>{t.contact.titleAccent}</span>
+                <span>{t.projects.titleAccent}</span>
               </h2>
+              <p className="projects-introduction">{t.projects.introduction}</p>
+            </div>
 
-              <p className="contact-description">{t.contact.description}</p>
+            {t.projects.groups.map((group) => (
+              <div className="project-group" key={group.id}>
+                <div className="project-group-heading">
+                  <h3>{group.title}</h3>
+                  <span>{group.code}</span>
+                </div>
 
-              <div className="contact-availability">
-                <span className="availability-dot"></span>
-                {t.contact.availability}
+                {/* Le conteneur horizontal permet de faire défiler les cartes. */}
+                <div className="projects-carousel">
+                  {group.items.map((project, index) => (
+                    <article className="project-card" key={project.name}>
+                      <div className="project-card-top">
+                        <span className="project-number">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+
+                        <span
+                          className={`project-status status-${project.status}`}
+                        >
+                          <span className="project-status-dot"></span>
+                          {project.status === "completed"
+                            ? t.projects.completed
+                            : project.status === "learning"
+                              ? t.projects.learning
+                              : t.projects.inProgress}
+                        </span>
+                      </div>
+
+                      <h4>{project.name}</h4>
+                      <p className="project-description">
+                        {project.description}
+                      </p>
+
+                      <div className="project-stack">
+                        {project.stack.map((technology) => (
+                          <span key={technology}>{technology}</span>
+                        ))}
+                      </div>
+
+                      <div className="project-links">
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {t.projects.live} <span>↗</span>
+                          </a>
+                        )}
+
+                        {project.repo && (
+                          <a
+                            href={project.repo}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {t.projects.github} <span>↗</span>
+                          </a>
+                        )}
+
+                        {project.backend && (
+                          <a
+                            href={project.backend}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            Backend <span>↗</span>
+                          </a>
+                        )}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            ))}
+
+            <div className="projects-github">
+              <span>GITHUB / ABDOULRIDWAN2-COMMITS</span>
+              <a
+                href="https://github.com/abdoulridwan2-commits"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t.projects.profile} <span>↗</span>
+              </a>
+            </div>
+
+            <div className="projects-footer">
+              <span>{t.projects.footer}</span>
+              <span>AR. — 04 / 05</span>
+            </div>
+          </section>
+        )}
+
+        {/* 05 — CONTACT */}
+        {activeSlide === 4 && (
+          <section className="slide contact-section" id="contact">
+            <div className="contact-index">
+              <span className="index-line"></span>
+              {t.contact.index}
+            </div>
+
+            <div className="contact-content">
+              <div className="contact-main">
+                <p className="contact-eyebrow">{t.contact.eyebrow}</p>
+
+                <h2>
+                  {t.contact.title}
+                  <br />
+                  <span>{t.contact.titleAccent}</span>
+                </h2>
+
+                <p className="contact-description">{t.contact.description}</p>
+
+                <div className="contact-availability">
+                  <span className="availability-dot"></span>
+                  {t.contact.availability}
+                </div>
+              </div>
+
+              <div className="contact-panel">
+                <div className="contact-method">
+                  <span className="contact-method-label">
+                    {t.contact.emailLabel}
+                  </span>
+                  <a href="mailto:abdoulridwan2@gmail.com">
+                    {t.contact.emailButton} <span>↗</span>
+                  </a>
+                </div>
+
+                <div className="contact-method">
+                  <span className="contact-method-label">
+                    {t.contact.githubLabel}
+                  </span>
+                  <a
+                    href="https://github.com/abdoulridwan2-commits"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {t.contact.githubButton} <span>↗</span>
+                  </a>
+                </div>
+
+                <div className="contact-coordinate">
+                  <span>LOCATION</span>
+                  <strong>{t.contact.location}</strong>
+                </div>
               </div>
             </div>
 
-            <div className="contact-panel">
-              <div className="contact-method">
-                <span className="contact-method-label">
-                  {t.contact.emailLabel}
-                </span>
-
-                {/*adresse réelle. */}
-                <a href="mailto:abdoulridwan2@gmail.com">
-                  {t.contact.emailButton} <span>↗</span>
-                </a>
-              </div>
-
-              <div className="contact-method">
-                <span className="contact-method-label">
-                  {t.contact.githubLabel}
-                </span>
-
-                <a
-                  href="https://github.com/abdoulridwan2-commits"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {t.contact.githubButton} <span>↗</span>
-                </a>
-              </div>
-
-              <div className="contact-coordinate">
-                <span>LOCATION</span>
-                <strong>{t.contact.location}</strong>
-              </div>
+            <div className="contact-bottom">
+              <span>GEO × TECH × INNOVATION</span>
+              <span>09°33'N / 01°11'E</span>
             </div>
-          </div>
 
-          <div className="contact-bottom">
-            <span>GEO × TECH × INNOVATION</span>
-            <span>09°33'N / 01°11'E</span>
-          </div>
-        </section>
+            <footer className="site-footer">
+              <p className="footer-description">{t.contact.footerText}</p>
+              <div className="footer-bottom">
+                <span>
+                  © {new Date().getFullYear()} Abdoulaye Ridwan.{" "}
+                  {t.contact.copyright}
+                </span>
+                <span>AR. — GEOTECH</span>
+              </div>
+            </footer>
+          </section>
+        )}
       </main>
 
-      {/* =================================================
-          8. PIED DE PAGE
-      ================================================= */}
+      {/* NAVIGATION PRÉCÉDENT / SUIVANT */}
+      <div className="slide-controls">
+        <button
+          type="button"
+          className="slide-arrow"
+          onClick={() => goToSlide(activeSlide - 1)}
+          disabled={activeSlide === 0}
+          aria-label="Diapositive précédente"
+        >
+          ←
+        </button>
 
-      <footer className="site-footer">
-        <a href="#accueil" className="footer-logo">
-          AR<span>.</span>
-          <small>GEOTECH</small>
-        </a>
-
-        <p className="footer-description">{t.contact.footerText}</p>
-
-        <div className="footer-links">
-          <a href="#apropos">{t.nav.about}</a>
-          <a href="#competences">{t.nav.skills}</a>
-          <a href="#projets">{t.nav.projects}</a>
-          {/* Lien de contact : ferme aussi le menu sur mobile. */}
-          <a
-            href="#contact"
-            className="nav-contact"
-            onClick={() => setMenuOpen(false)}
-          >
-            {t.nav.talk} <span>↗</span>
-          </a>
-        </div>
-
-        <div className="footer-bottom">
-          <span>
-            © {new Date().getFullYear()} Abdoulaye Ridwan. {t.contact.copyright}
+        <div className="slide-progress">
+          <span className="slide-counter">
+            {String(activeSlide + 1).padStart(2, "0")}
+            <span> / 05</span>
           </span>
 
-          <a href="#accueil">{t.contact.backToTop} ↑</a>
+          <div className="progress-track">
+            <div
+              className="progress-value"
+              style={{ width: `${((activeSlide + 1) / 5) * 100}%` }}
+            ></div>
+          </div>
+
+          <span className="slide-name">{navigation[activeSlide].label}</span>
         </div>
-      </footer>
+
+        <button
+          type="button"
+          className="slide-arrow"
+          onClick={() => goToSlide(activeSlide + 1)}
+          disabled={activeSlide === 4}
+          aria-label="Diapositive suivante"
+        >
+          →
+        </button>
+      </div>
     </div>
   );
 }
