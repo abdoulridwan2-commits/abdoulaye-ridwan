@@ -1,0 +1,3 @@
+# Autoriser les moteurs de recherche à explorer le portfolio.
+User-agent: *
+Allow: /
