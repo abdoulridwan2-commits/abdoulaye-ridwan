@@ -23,7 +23,7 @@ const translations = {
       title: "Comprendre les espaces.",
       profession: "Construire le numérique.",
       description:
-        "Je suis étudiant en géographie et développeur Full Stack autodidacte. Je m'intéresse aux liens entre territoires, données et technologies pour imaginer des solutions utiles.",
+        "Je suis étudiant en géographie ; développeur Full Stack; Pruduct engeneer; Data analystic/AI junior. Je m'intéresse aux liens entre territoires, données et technologies pour imaginer des solutions utiles.",
       projects: "Explorer mes projets",
       contact: "Entrer en contact",
       discipline: "MON UNIVERS",
@@ -46,7 +46,7 @@ const translations = {
       title: "Entre territoires",
       titleAccent: "et technologies.",
       paragraph:
-        "Je suis étudiant en géographie à l'Université de Kara et développeur Full Stack autodidacte au Togo.",
+        "Je suis étudiant en géographie à l'Université de Kara et développeur Full Stack; Pruduct engeneer; Data analystic/AI junior au Togo.",
       paragraphTwo:
         "Mon parcours se construit autour de deux univers complémentaires : comprendre les territoires et apprendre à concevoir des solutions numériques. Je m'intéresse particulièrement à la manière dont les données et les technologies peuvent aider à mieux observer, analyser et valoriser notre environnement.",
       note: "Un parcours en évolution, guidé par la curiosité et l'apprentissage continu.",
