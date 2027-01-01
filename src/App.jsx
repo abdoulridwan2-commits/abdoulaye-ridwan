@@ -11,6 +11,7 @@ const translations = {
       home: "Accueil",
       about: "À propos",
       skills: "Expertises",
+      stack: "Tech Stack & Tools",
       projects: "Projets",
       contact: "Contact",
       talk: "Me contacter",
@@ -123,8 +124,59 @@ const translations = {
       footer: "APPRENDRE · EXPÉRIMENTER · PROGRESSER",
     },
 
+    // Nouvelle section indépendante : Tech Stack & Tools.
+    stack: {
+      index: "04 / TECH STACK & TOOLS",
+      eyebrow: "MON ENVIRONNEMENT TECHNIQUE",
+      title: "Les technologies",
+      titleAccent: "que j'utilise.",
+      introduction:
+        "Les langages, frameworks et outils que j'utilise dans mes projets et mon apprentissage.",
+      categories: [
+        {
+          number: "01",
+          code: "FRONTEND",
+          title: "Développement Frontend",
+          tools: ["HTML", "CSS", "JavaScript", "React", "Vite", "Tailwind CSS"],
+        },
+        {
+          number: "02",
+          code: "BACKEND",
+          title: "Développement Backend",
+          tools: ["Python", "Django", "Django REST Framework"],
+        },
+        {
+          number: "03",
+          code: "DATA / GEO",
+          title: "Data & Géographie",
+          tools: [
+            "Pandas",
+            "GeoPandas",
+            "Folium",
+            "Streamlit",
+            "Plotly",
+            "QGIS",
+            "OpenStreetMap",
+          ],
+        },
+        {
+          number: "04",
+          code: "DEVELOPMENT TOOLS",
+          title: "Outils de développement",
+          tools: ["Git", "GitHub", "VS Code"],
+        },
+        {
+          number: "05",
+          code: "AI",
+          title: "Intelligence artificielle",
+          tools: ["Prompt Engineering", "Assistants IA"],
+        },
+      ],
+      footer: "EXPLORER · UTILISER · PROGRESSER",
+    },
+
     projects: {
-      index: "04 / PROJETS",
+      index: "05 / PROJETS",
       eyebrow: "SÉLECTION DE RÉALISATIONS",
       title: "Des idées",
       titleAccent: "en action.",
@@ -252,7 +304,7 @@ const translations = {
     },
 
     contact: {
-      index: "05 / CONTACT",
+      index: "06 / CONTACT",
       eyebrow: "ENTRONS EN CONTACT",
       title: "Une idée,",
       titleAccent: "un projet ?",
@@ -275,6 +327,7 @@ const translations = {
       home: "Home",
       about: "About",
       skills: "Expertise",
+      stack: "Tech Stack & Tools",
       projects: "Projects",
       contact: "Contact",
       talk: "Contact me",
@@ -387,8 +440,59 @@ const translations = {
       footer: "LEARN · EXPERIMENT · PROGRESS",
     },
 
+    // Nouvelle section indépendante en anglais.
+    stack: {
+      index: "04 / TECH STACK & TOOLS",
+      eyebrow: "MY TECHNICAL ENVIRONMENT",
+      title: "The technologies",
+      titleAccent: "I use.",
+      introduction:
+        "The languages, frameworks and tools I use in my projects and learning journey.",
+      categories: [
+        {
+          number: "01",
+          code: "FRONTEND",
+          title: "Frontend Development",
+          tools: ["HTML", "CSS", "JavaScript", "React", "Vite", "Tailwind CSS"],
+        },
+        {
+          number: "02",
+          code: "BACKEND",
+          title: "Backend Development",
+          tools: ["Python", "Django", "Django REST Framework"],
+        },
+        {
+          number: "03",
+          code: "DATA / GEO",
+          title: "Data & Geography",
+          tools: [
+            "Pandas",
+            "GeoPandas",
+            "Folium",
+            "Streamlit",
+            "Plotly",
+            "QGIS",
+            "OpenStreetMap",
+          ],
+        },
+        {
+          number: "04",
+          code: "DEVELOPMENT TOOLS",
+          title: "Development Tools",
+          tools: ["Git", "GitHub", "VS Code"],
+        },
+        {
+          number: "05",
+          code: "AI",
+          title: "Artificial Intelligence",
+          tools: ["Prompt Engineering", "AI Assistants"],
+        },
+      ],
+      footer: "EXPLORE · USE · PROGRESS",
+    },
+
     projects: {
-      index: "04 / PROJECTS",
+      index: "05 / PROJECTS",
       eyebrow: "SELECTED WORK",
       title: "Ideas",
       titleAccent: "into action.",
@@ -516,7 +620,7 @@ const translations = {
     },
 
     contact: {
-      index: "05 / CONTACT",
+      index: "06 / CONTACT",
       eyebrow: "LET'S CONNECT",
       title: "An idea,",
       titleAccent: "a project?",
@@ -544,23 +648,25 @@ function App() {
   const [theme, setTheme] = useState(
     () => localStorage.getItem("portfolio-theme") || "light",
   );
+
   const [language, setLanguage] = useState(
     () => localStorage.getItem("portfolio-language") || "fr",
   );
 
-  // Diapositive actuellement affichée : 0 à 4.
+  // Six diapositives : les index vont de 0 à 5.
   const [activeSlide, setActiveSlide] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const t = translations[language];
 
-  // Les cinq sections principales du portfolio.
+  // Navigation mise à jour avec la nouvelle diapositive.
   const navigation = [
     { label: t.nav.home, number: "01" },
     { label: t.nav.about, number: "02" },
     { label: t.nav.skills, number: "03" },
-    { label: t.nav.projects, number: "04" },
-    { label: t.nav.contact, number: "05" },
+    { label: t.nav.stack, number: "04" },
+    { label: t.nav.projects, number: "05" },
+    { label: t.nav.contact, number: "06" },
   ];
 
   // Synchronisation du thème et de la langue.
@@ -576,7 +682,7 @@ function App() {
 
   // Change de diapositive et ferme le menu mobile.
   function goToSlide(index) {
-    const nextIndex = Math.max(0, Math.min(index, 4));
+    const nextIndex = Math.max(0, Math.min(index, 5));
     setActiveSlide(nextIndex);
     setMenuOpen(false);
   }
@@ -635,7 +741,7 @@ function App() {
           <button
             type="button"
             className="nav-contact"
-            onClick={() => goToSlide(4)}
+            onClick={() => goToSlide(5)}
           >
             {t.nav.talk} <span>↗</span>
           </button>
@@ -687,7 +793,7 @@ function App() {
                 <button
                   type="button"
                   className="primary-button"
-                  onClick={() => goToSlide(3)}
+                  onClick={() => goToSlide(4)}
                 >
                   {t.hero.projects} <span>↗</span>
                 </button>
@@ -695,7 +801,7 @@ function App() {
                 <button
                   type="button"
                   className="secondary-button"
-                  onClick={() => goToSlide(4)}
+                  onClick={() => goToSlide(5)}
                 >
                   {t.hero.contact}
                 </button>
@@ -711,7 +817,7 @@ function App() {
               <div className="map-panel">
                 <div className="map-top">
                   <span>{t.hero.mapLabel}</span>
-                  <span className="map-number">01 / 05</span>
+                  <span className="map-number">01 / 06</span>
                 </div>
 
                 <div className="topographic-map">
@@ -824,7 +930,6 @@ function App() {
                 </div>
               </div>
 
-              {/* Portrait personnel : fichier placé dans public/portrait.jpg */}
               <div className="portrait-panel">
                 <img
                   src="/portrait.jpg"
@@ -954,13 +1059,64 @@ function App() {
 
             <div className="skills-footer">
               <span>{t.skills.footer}</span>
-              <span>AR. — 03 / 05</span>
+              <span>AR. — 03 / 06</span>
             </div>
           </section>
         )}
 
-        {/* 04 — PROJETS EN CARROUSEL */}
+        {/* 04 — TECH STACK & TOOLS */}
         {activeSlide === 3 && (
+          <section className="slide stack-section" id="tech-stack">
+            <div className="stack-index">
+              <span className="index-line"></span>
+              {t.stack.index}
+            </div>
+
+            <p className="stack-eyebrow">{t.stack.eyebrow}</p>
+
+            <div className="stack-heading">
+              <h2>
+                {t.stack.title}
+                <br />
+                <span>{t.stack.titleAccent}</span>
+              </h2>
+
+              <p className="stack-introduction">{t.stack.introduction}</p>
+            </div>
+
+            {/* Les cartes sont générées automatiquement à partir des traductions. */}
+            <div className="stack-grid">
+              {t.stack.categories.map((category) => (
+                <article className="stack-card" key={category.number}>
+                  <div className="stack-card-top">
+                    <span>{category.number}</span>
+                    <span>{category.code}</span>
+                  </div>
+
+                  <h3>{category.title}</h3>
+
+                  <div className="stack-tools">
+                    {category.tools.map((tool) => (
+                      <span className="stack-tool" key={tool}>
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="stack-card-line"></div>
+                </article>
+              ))}
+            </div>
+
+            <div className="stack-footer">
+              <span>{t.stack.footer}</span>
+              <span>AR. — 04 / 06</span>
+            </div>
+          </section>
+        )}
+
+        {/* 05 — PROJETS EN CARROUSEL */}
+        {activeSlide === 4 && (
           <section className="slide projects-section" id="projets">
             <div className="projects-index">
               <span className="index-line"></span>
@@ -985,7 +1141,6 @@ function App() {
                   <span>{group.code}</span>
                 </div>
 
-                {/* Le conteneur horizontal permet de faire défiler les cartes. */}
                 <div className="projects-carousel">
                   {group.items.map((project, index) => (
                     <article className="project-card" key={project.name}>
@@ -1007,6 +1162,7 @@ function App() {
                       </div>
 
                       <h4>{project.name}</h4>
+
                       <p className="project-description">
                         {project.description}
                       </p>
@@ -1067,20 +1223,19 @@ function App() {
 
             <div className="projects-footer">
               <span>{t.projects.footer}</span>
-              <span>AR. — 04 / 05</span>
+              <span>AR. — 05 / 06</span>
             </div>
           </section>
         )}
 
-        {/* 05 — CONTACT */}
-        {activeSlide === 4 && (
+        {/* 06 — CONTACT */}
+        {activeSlide === 5 && (
           <section className="slide contact-section" id="contact">
             <div className="contact-index">
               <span className="index-line"></span>
               {t.contact.index}
             </div>
 
-            {/* Contenu principal de la section Contact */}
             <div className="contact-content">
               <div className="contact-main">
                 <p className="contact-eyebrow">{t.contact.eyebrow}</p>
@@ -1099,9 +1254,7 @@ function App() {
                 </div>
               </div>
 
-              {/* Panneau regroupant les moyens de contact */}
               <div className="contact-panel">
-                {/* Adresse e-mail */}
                 <div className="contact-method">
                   <span className="contact-method-label">
                     {t.contact.emailLabel}
@@ -1114,7 +1267,6 @@ function App() {
                   </a>
                 </div>
 
-                {/* Profil LinkedIn */}
                 <div className="contact-method">
                   <span className="contact-method-label">LINKEDIN</span>
 
@@ -1129,7 +1281,6 @@ function App() {
                   </a>
                 </div>
 
-                {/* Numéro de téléphone */}
                 <div className="contact-method">
                   <span className="contact-method-label">TÉLÉPHONE</span>
 
@@ -1140,7 +1291,6 @@ function App() {
                   </a>
                 </div>
 
-                {/* Localisation */}
                 <div className="contact-coordinate">
                   <span>LOCATION</span>
                   <strong>{t.contact.location}</strong>
@@ -1148,13 +1298,11 @@ function App() {
               </div>
             </div>
 
-            {/* Informations complémentaires */}
             <div className="contact-bottom">
               <span>GEO × TECH × INNOVATION</span>
               <span>09°33'N / 01°11'E</span>
             </div>
 
-            {/* Pied de page */}
             <footer className="site-footer">
               <p className="footer-description">{t.contact.footerText}</p>
 
@@ -1186,13 +1334,13 @@ function App() {
         <div className="slide-progress">
           <span className="slide-counter">
             {String(activeSlide + 1).padStart(2, "0")}
-            <span> / 05</span>
+            <span> / 06</span>
           </span>
 
           <div className="progress-track">
             <div
               className="progress-value"
-              style={{ width: `${((activeSlide + 1) / 5) * 100}%` }}
+              style={{ width: `${((activeSlide + 1) / 6) * 100}%` }}
             ></div>
           </div>
 
@@ -1203,7 +1351,7 @@ function App() {
           type="button"
           className="slide-arrow"
           onClick={() => goToSlide(activeSlide + 1)}
-          disabled={activeSlide === 4}
+          disabled={activeSlide === 5}
           aria-label="Diapositive suivante"
         >
           →
